@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Verify Email | Hollywood Global Casting</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --white:#fff;
+  --paper:#f7f8fa;
+  --ink:#17191d;
+  --muted:#737982;
+  --line:#e5e7eb;
+  --gold:#b89452;
+  --gold-dark:#96743a;
+  --navy:#172333;
+  --success:#16845b;
+  --danger:#b83c32;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  min-height:100vh;
+  font-family:"DM Sans",sans-serif;
+  color:var(--ink);
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+}
+
+.announcement{
+  background:var(--navy);
+  color:#fff;
+  text-align:center;
+  padding:9px 15px;
+  font-size:11px;
+  letter-spacing:.4px;
+}
+
+.announcement strong{
+  color:#e4c58e;
+  margin-right:5px;
+}
+
+.header{
+  height:78px;
+  display:flex;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding:0 5%;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-mark{
+  width:130px;
+  height:48px;
+  overflow:hidden;
+  border-radius:5px;
+  background:#f4f4f4;
+}
+
+.brand-mark img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.brand-name{
+  display:flex;
+  flex-direction:column;
+  line-height:1.2;
+}
+
+.brand-name strong{
+  font-size:12px;
+  letter-spacing:1.1px;
+}
+
+.brand-name span{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:4px;
+}
+
+main{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:55px 20px;
+  background:
+    radial-gradient(circle at 10% 20%,rgba(184,148,82,.055),transparent 30%),
+    radial-gradient(circle at 90% 80%,rgba(23,35,51,.045),transparent 30%),
+    #fff;
+}
+
+.verify-card{
+  width:min(100%,475px);
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:43px;
+  box-shadow:0 20px 60px rgba(20,27,38,.075);
+  text-align:center;
+  animation:appear .65s ease both;
+}
+
+@keyframes appear{
+  from{
+    opacity:0;
+    transform:translateY(15px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.icon-wrap{
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin:0 auto 25px;
+  background:#faf6ee;
+  border:1px solid #eee3cf;
+  color:var(--gold-dark);
+}
+
+.icon-wrap svg{
+  width:29px;
+  height:29px;
+}
+
+.eyebrow{
+  color:var(--gold-dark);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+}
+
+h1{
+  font-family:"Playfair Display",serif;
+  font-size:34px;
+  line-height:1.2;
+  margin:13px 0 12px;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.email-display{
+  margin:20px 0 27px;
+  padding:13px;
+  background:#faf8f3;
+  border:1px solid #eee6d8;
+  border-radius:5px;
+  color:var(--gold-dark);
+  font-size:12px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+.code-label{
+  display:block;
+  text-align:left;
+  font-size:11px;
+  font-weight:800;
+  color:#424750;
+  margin-bottom:11px;
+}
+
+.code-input{
+  width:100%;
+  height:61px;
+  border:1px solid #dfe3e8;
+  border-radius:5px;
+  background:#fbfcfd;
+  outline:none;
+  text-align:center;
+  font-family:"DM Sans",sans-serif;
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:12px;
+  padding:10px 14px 10px 26px;
+  color:var(--navy);
+  transition:.25s;
+}
+
+.code-input:focus{
+  border-color:var(--gold);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(184,148,82,.12);
+}
+
+.code-input::placeholder{
+  color:#c3c6cb;
+}
+
+.helper{
+  text-align:left;
+  font-size:10px;
+  color:#9298a1;
+  margin-top:9px;
+}
+
+.verify-btn{
+  width:100%;
+  height:53px;
+  border:1px solid var(--gold);
+  background:var(--gold);
+  color:#fff;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.7px;
+  cursor:pointer;
+  margin-top:25px;
+  transition:.3s;
+}
+
+.verify-btn:hover{
+  background:var(--gold-dark);
+  border-color:var(--gold-dark);
+  transform:translateY(-2px);
+}
+
+.verify-btn:disabled{
+  opacity:.65;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.message{
+  display:none;
+  text-align:left;
+  margin-top:18px;
+  padding:14px;
+  border-radius:5px;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.message.error{
+  display:block;
+  background:#fff5f4;
+  border:1px solid #f0ceca;
+  color:#8b3029;
+}
+
+.message.success{
+  display:block;
+  background:#f1f8f3;
+  border:1px solid #cfe5d5;
+  color:#315b3e;
+}
+
+.resend-area{
+  border-top:1px solid var(--line);
+  margin-top:27px;
+  padding-top:22px;
+}
+
+.resend-area p{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.resend-btn{
+  border:0;
+  background:transparent;
+  color:var(--gold-dark);
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+  margin-top:9px;
+  padding:5px;
+}
+
+.resend-btn:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.security-note{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  margin-top:28px;
+  color:#969ba3;
+  font-size:10px;
+}
+
+.security-note svg{
+  width:14px;
+  height:14px;
+}
+
+.footer{
+  background:#111a25;
+  color:rgba(255,255,255,.5);
+  text-align:center;
+  padding:19px 15px;
+  font-size:10px;
+}
+
+@media(max-width:600px){
+  .header{
+    height:70px;
+    padding:0 20px;
+  }
+
+  .brand-mark{
+    width:110px;
+    height:42px;
+  }
+
+  .brand-name strong{
+    font-size:10px;
+  }
+
+  .verify-card{
+    padding:32px 22px;
+  }
+
+  h1{
+    font-size:30px;
+  }
+
+  main{
+    padding:35px 16px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+<strong>HOLLYWOOD GLOBAL CASTING</strong>
+Your creative journey starts here.
+</div>
+
+<header class="header">
+  <a href="index.html" class="brand">
+    <div class="brand-mark">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Hollywood-sign.jpg?width=700"
+        alt="Hollywood Sign">
+    </div>
+
+    <div class="brand-name">
+      <strong>HOLLYWOOD GLOBAL</strong>
+      <span>CASTING</span>
+    </div>
+  </a>
+</header>
+
+<main>
+
+<section class="verify-card">
+
+  <div class="icon-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg"
+      width="28" height="28" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor"
+      stroke-width="1.6" stroke-linecap="round"
+      stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2"/>
+      <path d="m3 7 9 6 9-6"/>
+    </svg>
+  </div>
+
+  <span class="eyebrow">ACCOUNT VERIFICATION</span>
+
+  <h1>Verify Your Email</h1>
+
+  <p class="subtitle">
+    We've sent a six-digit confirmation code to your email address.
+    Enter the code below to activate your applicant account.
+  </p>
+
+  <div class="email-display" id="emailDisplay">
+    Loading email address...
+  </div>
+
+  <form id="verificationForm">
+
+    <label class="code-label" for="verificationCode">
+      SIX-DIGIT VERIFICATION CODE
+    </label>
+
+    <input
+      class="code-input"
+      id="verificationCode"
+      name="token"
+      type="text"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      pattern="[0-9]{6}"
+      maxlength="6"
+      placeholder="000000"
+      required
+    >
+
+    <p class="helper">
+      Enter the six-digit code exactly as it appears in your email.
+    </p>
+
+    <button class="verify-btn" id="verifyButton" type="submit">
+      VERIFY EMAIL ADDRESS
+    </button>
+
+  </form>
+
+  <div class="message" id="message" role="status" aria-live="polite"></div>
+
+  <div class="resend-area">
+    <p>Didn't receive your verification code?</p>
+    <button class="resend-btn" id="resendButton" type="button">
+      RESEND VERIFICATION CODE
+    </button>
+  </div>
+
+  <div class="security-note">
+    <svg xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="1.7"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="10" width="16" height="11" rx="2"/>
+      <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
+    </svg>
+    Secure email verification powered by Supabase
+  </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+© <span id="year"></span> Hollywood Global Casting. All rights reserved.
+</footer>
+
+<script>
+/* SUPABASE CONFIGURATION */
+
+const SUPABASE_URL =
+"https://bdshevcsppdthqpiqgvd.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_GZmYYR1Y88Us-IHZ7HdyLA_iBkL0y19";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
+);
+
+
+/* ELEMENTS */
+
+const emailDisplay =
+document.getElementById("emailDisplay");
+
+const verificationForm =
+document.getElementById("verificationForm");
+
+const verificationCode =
+document.getElementById("verificationCode");
+
+const verifyButton =
+document.getElementById("verifyButton");
+
+const resendButton =
+document.getElementById("resendButton");
+
+const message =
+document.getElementById("message");
+
+
+/* CURRENT APPLICANT EMAIL */
+
+const email =
+sessionStorage.getItem("casting_pending_email");
+
+const applicationId =
+sessionStorage.getItem("casting_pending_application");
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+
+if (!email) {
+  emailDisplay.textContent = "No pending email found.";
+
+  showMessage(
+    "APPLICATION SESSION NOT FOUND",
+    "Please return to the application page and submit your application again.",
+    true
+  );
+
+  verificationForm.style.display = "none";
+  resendButton.disabled = true;
+
+} else {
+  emailDisplay.textContent = email;
+}
+
+
+/* MESSAGE HANDLER */
+
+function showMessage(title, text, isError = false) {
+
+  message.className =
+    "message " + (isError ? "error" : "success");
+
+  message.replaceChildren();
+
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+
+  const body = document.createElement("div");
+  body.textContent = text;
+
+  message.appendChild(heading);
+  message.appendChild(body);
+}
+
+
+/* VERIFY CODE */
+
+verificationForm.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  const token = verificationCode.value.trim();
+
+  if (!email) return;
+
+  if (!/^[0-9]{6}$/.test(token)) {
+    showMessage(
+      "INVALID CODE",
+      "Please enter the complete six-digit verification code.",
+      true
+    );
+    return;
+  }
+
+  verifyButton.disabled = true;
+  verifyButton.textContent = "VERIFYING...";
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.verifyOtp({
+        email: email,
+        token: token,
+        type: "signup"
+      });
+
+    if (error) {
+      throw error;
+    }
+
+    if (!data.session || !data.user) {
+      throw new Error(
+        "Verification did not create a session. Please try again."
+      );
+    }
+
+    showMessage(
+      "EMAIL SUCCESSFULLY VERIFIED",
+      "Your applicant account is now confirmed. Redirecting you to your profile..."
+    );
+
+    verifyButton.textContent = "VERIFICATION SUCCESSFUL";
+
+    /*
+      The application remains pending review.
+      Email verification does not mean application approval.
+    */
+
+    setTimeout(() => {
+      window.location.replace("profile.html");
+    }, 1200);
+
+  } catch (error) {
+
+    console.error("OTP verification error:", error);
+
+    showMessage(
+      "VERIFICATION FAILED",
+      error.message ||
+      "The code could not be verified. Please check it and try again.",
+      true
+    );
+
+    verifyButton.disabled = false;
+    verifyButton.textContent = "VERIFY EMAIL ADDRESS";
+
+  }
+
+});
+
+
+/* RESEND CODE */
+
+resendButton.addEventListener("click", async function() {
+
+  if (!email) return;
+
+  resendButton.disabled = true;
+  resendButton.textContent = "SENDING CODE...";
+
+  try {
+
+    const { error } =
+      await supabaseClient.auth.resend({
+        type: "signup",
+        email: email
+      });
+
+    if (error) {
+      throw error;
+    }
+
+    showMessage(
+      "NEW CODE SENT",
+      "A new verification code has been sent to " + email +
+      ". Please check your inbox and spam folder."
+    );
+
+    verificationCode.value = "";
+
+  } catch (error) {
+
+    console.error("Resend OTP error:", error);
+
+    showMessage(
+      "COULD NOT RESEND CODE",
+      error.message ||
+      "Please wait a moment and try again.",
+      true
+    );
+
+  } finally {
+
+    resendButton.disabled = false;
+    resendButton.textContent = "RESEND VERIFICATION CODE";
+
+  }
+
+});
+
+
+/* INPUT RESTRICTION */
+
+verificationCode.addEventListener("input", function() {
+
+  this.value = this.value
+    .replace(/[^0-9]/g, "")
+    .slice(0, 6);
+
+});
+
+</script>
+
+</body>
+</html>

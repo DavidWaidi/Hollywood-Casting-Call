@@ -1,0 +1,2369 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Hollywood Global Casting connects performers and creative professionals with film, television and entertainment opportunities.">
+  <title>Hollywood Global Casting | Discover Your Next Opportunity</title>
+
+  <!-- Lucide SVG icons -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --white: #ffffff;
+      --paper: #f7f8fa;
+      --paper-2: #eef0f3;
+      --ink: #17191d;
+      --muted: #737982;
+      --line: #e5e7eb;
+      --gold: #b89452;
+      --gold-dark: #96743a;
+      --navy: #172333;
+      --success: #16845b;
+      --radius: 16px;
+      --shadow: 0 15px 45px rgba(20, 27, 38, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 44px));
+      margin: auto;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-soft {
+      background: var(--paper);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -.7px;
+      margin-bottom: 13px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 600px;
+      font-size: 15px;
+    }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 21px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-dark:hover {
+      background: #343941;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: #d5d8de;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    /* Announcement bar */
+
+    .announcement {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 8px 15px;
+      font-size: 11px;
+      letter-spacing: .4px;
+    }
+
+    .announcement strong {
+      color: #e4c58e;
+      margin-right: 5px;
+    }
+
+    /* Header */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    /* PREMIUM LANDSCAPE LOGO BANNER */
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 185px;
+      height: 62px;
+      flex-shrink: 0;
+      overflow: hidden;
+      display: block;
+      border-radius: 5px;
+      background: #f4f4f4;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      transition: transform .45s ease;
+    }
+
+    .brand:hover .brand-mark img {
+      transform: scale(1.035);
+    }
+
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name strong {
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      font-weight: 800;
+    }
+
+    .brand-name span {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 2.4px;
+      margin-top: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links a {
+      color: #454a52;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--line);
+      background: white;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .menu-toggle svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* Hero */
+
+    .hero {
+      position: relative;
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(10,15,22,.88) 0%, rgba(10,15,22,.66) 48%, rgba(10,15,22,.16) 100%),
+        url("https://images.pexels.com/photos/38058993/pexels-photo-38058993.jpeg?auto=compress&cs=tinysrgb&w=2000") center 43% / cover no-repeat;
+      color: white;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 730px;
+      padding: 100px 0;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.35);
+      color: #f0d7a8;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 25px;
+    }
+
+    .hero-label svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(43px, 6.2vw, 76px);
+      line-height: 1.04;
+      letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: #dfbd7e;
+    }
+
+    .hero p {
+      max-width: 550px;
+      color: rgba(255,255,255,.82);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero .btn-outline {
+      background: transparent;
+      border-color: rgba(255,255,255,.55);
+      color: #fff;
+    }
+
+    .hero .btn-outline:hover {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,.7);
+      font-size: 11px;
+      margin-top: 35px;
+    }
+
+    .hero-note svg {
+      color: #dfbd7e;
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Statistics */
+
+    .stats {
+      position: relative;
+      z-index: 3;
+      margin-top: -1px;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat {
+      text-align: center;
+      padding: 30px 15px;
+      border-right: 1px solid rgba(255,255,255,.12);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: block;
+      color: #e3c38c;
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      line-height: 1.2;
+    }
+
+    .stat span {
+      display: block;
+      color: rgba(255,255,255,.72);
+      font-size: 11px;
+      letter-spacing: .7px;
+      margin-top: 7px;
+    }
+
+    /* Featured productions */
+
+    .production-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .production-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .production-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .production-image {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      background: var(--paper-2);
+    }
+
+    .production-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .production-card:hover .production-image img {
+      transform: scale(1.05);
+    }
+
+    .production-tag {
+      position: absolute;
+      left: 15px;
+      top: 15px;
+      background: white;
+      color: var(--ink);
+      padding: 6px 10px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .production-body {
+      padding: 23px;
+    }
+
+    .production-body h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .production-body p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 17px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-dark);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+
+    .text-link svg {
+      width: 15px;
+      height: 15px;
+      transition: transform .2s;
+    }
+
+    .text-link:hover svg {
+      transform: translateX(4px);
+    }
+
+    .section-footnote {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 22px;
+    }
+
+    /* Categories */
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .category-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 21px 17px;
+      background: #fff;
+      border: 1px solid var(--line);
+      transition: .25s;
+    }
+
+    .category-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(20,27,38,.05);
+    }
+
+    .category-icon {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      background: #f6f1e8;
+      color: var(--gold-dark);
+    }
+
+    .category-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.7;
+    }
+
+    .category-card h3 {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .category-card p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* About / information */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+      min-height: 450px;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+    }
+
+    .about-image-caption {
+      position: absolute;
+      right: -18px;
+      bottom: 25px;
+      max-width: 230px;
+      padding: 20px;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .about-image-caption strong {
+      display: block;
+      color: #e2c18a;
+      font-family: "Playfair Display", serif;
+      font-size: 23px;
+      line-height: 1.2;
+    }
+
+    .about-image-caption span {
+      display: block;
+      color: rgba(255,255,255,.7);
+      font-size: 10px;
+      margin-top: 7px;
+    }
+
+    .about-copy h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(32px, 4vw, 44px);
+      line-height: 1.15;
+      margin-bottom: 17px;
+    }
+
+    .about-copy > p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .about-points {
+      display: grid;
+      gap: 15px;
+      margin: 25px 0 30px;
+    }
+
+    .about-point {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .about-point svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      color: var(--gold-dark);
+      margin-top: 2px;
+    }
+
+    .about-point strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .about-point span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* News portal */
+
+    .news-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .news-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(22,132,91,.10);
+    }
+
+    .news-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .news-refresh {
+      border: 1px solid var(--line);
+      background: white;
+      padding: 9px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      color: #454a52;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .news-refresh svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .news-refresh:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    .news-refresh.loading svg {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .news-filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 15px;
+      margin-bottom: 17px;
+      scrollbar-width: thin;
+    }
+
+    .news-filter {
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: white;
+      padding: 8px 14px;
+      color: #606670;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .news-filter.active,
+    .news-filter:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .news-card {
+      min-width: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .news-image {
+      height: 190px;
+      background: #e9ebee;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .news-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s;
+    }
+
+    .news-card:hover .news-image img {
+      transform: scale(1.04);
+    }
+
+    .news-image-placeholder {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: #9ba1aa;
+      background: #eceff2;
+    }
+
+    .news-image-placeholder svg {
+      width: 35px;
+      height: 35px;
+      stroke-width: 1.3;
+    }
+
+    .news-content {
+      padding: 19px;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .news-source {
+      color: var(--gold-dark);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .news-date {
+      color: #9298a1;
+      font-size: 10px;
+    }
+
+    .news-content h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .news-content p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+      margin-bottom: 17px;
+    }
+
+    .news-read {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+
+    .news-read svg {
+      width: 14px;
+      height: 14px;
+      color: var(--gold-dark);
+    }
+
+    .news-state {
+      grid-column: 1 / -1;
+      padding: 45px 20px;
+      border: 1px dashed #d7dbe1;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .news-state svg {
+      width: 28px;
+      height: 28px;
+      color: var(--gold-dark);
+      margin: 0 auto 12px;
+    }
+
+    .news-state strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .news-state span {
+      font-size: 12px;
+    }
+
+    .news-disclaimer {
+      margin-top: 18px;
+      color: #8b919a;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    /* Process */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .process-card {
+      padding: 25px 20px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .process-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      color: #e5c58d;
+      font-family: "Playfair Display", serif;
+      font-size: 19px;
+      margin-bottom: 19px;
+    }
+
+    .process-card h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .process-card p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* CTA */
+
+    .cta {
+      padding: 70px 0;
+      background:
+        linear-gradient(90deg, rgba(15,23,34,.92), rgba(15,23,34,.78)),
+        url("https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1800") center / cover no-repeat;
+      color: #fff;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.15;
+      margin-bottom: 13px;
+    }
+
+    .cta p {
+      max-width: 580px;
+      margin: 0 auto 25px;
+      color: rgba(255,255,255,.75);
+      font-size: 14px;
+    }
+
+    /* FAQs */
+
+    .faq-list {
+      max-width: 820px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .faq-question {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 19px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .faq-question svg {
+      width: 18px;
+      height: 18px;
+      color: var(--gold-dark);
+      flex-shrink: 0;
+      transition: transform .2s;
+    }
+
+    .faq-item.open .faq-question svg {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 19px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* Footer */
+
+    .footer {
+      background: #111a25;
+      color: #fff;
+      padding: 65px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 45px;
+    }
+
+    .footer .brand-name strong {
+      color: #fff;
+    }
+
+    .footer .brand-name span {
+      color: rgba(255,255,255,.5);
+    }
+
+    .footer-description {
+      color: rgba(255,255,255,.58);
+      font-size: 12px;
+      max-width: 300px;
+      margin-top: 20px;
+    }
+
+    .footer-column h4 {
+      color: #e2c18a;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-column a {
+      display: block;
+      width: fit-content;
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+      margin-bottom: 11px;
+      transition: .2s;
+    }
+
+    .footer-column a:hover {
+      color: #e2c18a;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,.45);
+      font-size: 10px;
+    }
+
+    .footer-bottom a {
+      color: #e2c18a;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 1000px) {
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.3fr 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 32px, 560px);
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .nav {
+        height: 72px;
+      }
+
+      .brand {
+        gap: 9px;
+      }
+
+      .brand-mark {
+        width: 135px;
+        height: 49px;
+      }
+
+      .brand-name strong {
+        font-size: 10px;
+      }
+
+      .brand-name span {
+        font-size: 8px;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 15px 22px 22px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav-links a {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+
+      .nav-links a:last-child {
+        border-bottom: 0;
+      }
+
+      .hero {
+        min-height: 570px;
+        background-position: 57% center;
+      }
+
+      .hero-content {
+        padding: 75px 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(42px, 12vw, 61px);
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat {
+        padding: 23px 10px;
+        border-bottom: 1px solid rgba(255,255,255,.12);
+      }
+
+      .stat:nth-child(2) {
+        border-right: 0;
+      }
+
+      .stat:nth-child(3),
+      .stat:nth-child(4) {
+        border-bottom: 0;
+      }
+
+      .stat strong {
+        font-size: 29px;
+      }
+
+      .production-grid,
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .production-image {
+        height: 230px;
+      }
+
+      .news-image {
+        height: 220px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .about-image {
+        min-height: 350px;
+        margin-right: 10px;
+      }
+
+      .about-image img {
+        height: 350px;
+      }
+
+      .about-image-caption {
+        right: -10px;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .brand-mark {
+        width: 112px;
+        height: 43px;
+      }
+
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .news-topline {
+        align-items: flex-start;
+      }
+
+      .news-actions {
+        width: 100%;
+      }
+    }
+
+    /* PREMIUM FLOATING UI FINISH */
+
+    .production-card,
+    .news-card,
+    .category-card,
+    .process-card,
+    .about-image-caption {
+      border-radius: 10px;
+      transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+    }
+
+    .production-card:hover,
+    .news-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 48px rgba(20, 27, 38, .12);
+    }
+
+    .category-card:hover,
+    .process-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(20, 27, 38, .08);
+    }
+
+    .about-image-caption {
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+    }
+
+    .btn {
+      box-shadow: 0 5px 15px rgba(20,27,38,.05);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 10px 24px rgba(184,148,82,.22);
+    }
+
+    .category-icon {
+      border-radius: 9px;
+      transition: transform .3s ease, background .3s ease;
+    }
+
+    .category-card:hover .category-icon {
+      transform: translateY(-3px);
+      background: #efe5d3;
+    }
+
+    .news-filter,
+    .news-refresh {
+      border-radius: 6px;
+    }
+
+    .news-card,
+    .production-card {
+      will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Announcement -->
+  <div class="announcement">
+    <strong>HOLLYWOOD GLOBAL CASTING</strong>
+    Discover opportunities across film, television and entertainment.
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+
+      <a href="#home" class="brand" aria-label="Hollywood Global Casting home">
+        <div class="brand-mark">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Hollywood-sign.jpg?width=700"
+            alt="The Hollywood Sign"
+          >
+        </div>
+        <div class="brand-name">
+          <strong>HOLLYWOOD GLOBAL</strong>
+          <span>CASTING</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#productions">Productions</a>
+        <a href="#categories">Opportunities</a>
+        <a href="#about">About</a>
+        <a href="#news">Entertainment News</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="apply.html" class="btn btn-gold">
+          Apply Now <i data-lucide="arrow-up-right"></i>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="hero-label">
+            <i data-lucide="clapperboard"></i>
+            Your creative journey starts here
+          </div>
+
+          <h1>
+            Your Talent.<br>
+            Your Story.<br>
+            <span>Your Next Opportunity.</span>
+          </h1>
+
+          <p>
+            Explore opportunities across film, television and entertainment.
+            Whether you perform on camera or work behind the scenes,
+            your next creative opportunity could start here.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="apply.html" class="btn btn-gold">
+              Explore Casting Opportunities
+              <i data-lucide="arrow-right"></i>
+            </a>
+
+            <a href="#categories" class="btn btn-outline">
+              Discover Categories
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <i data-lucide="globe-2"></i>
+            A platform for creative talent and production opportunities worldwide.
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+      <div class="container stats-grid">
+
+        <div class="stat">
+          <strong>Global</strong>
+          <span>CREATIVE REACH</span>
+        </div>
+
+        <div class="stat">
+          <strong>Multiple</strong>
+          <span>PRODUCTION TYPES</span>
+        </div>
+
+        <div class="stat">
+          <strong>All Levels</strong>
+          <span>EXPERIENCE LEVELS</span>
+        </div>
+
+        <div class="stat">
+          <strong>One Platform</strong>
+          <span>CREATIVE DISCOVERY</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Featured production areas -->
+    <section class="section" id="productions">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Explore the industry</span>
+          <h2>Discover the World of Production</h2>
+          <p>
+            From major screen productions to independent projects,
+            explore the different creative environments where talent
+            and production professionals contribute.
+          </p>
+        </div>
+
+        <div class="production-grid">
+
+          <article class="production-card">
+            <div class="production-image">
+              <img
+                src="https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Film production camera and crew"
+                loading="lazy">
+              <span class="production-tag">Film</span>
+            </div>
+
+            <div class="production-body">
+              <h3>Feature Films</h3>
+              <p>
+                Explore opportunities connected to feature films,
+                independent cinema and cinematic storytelling.
+              </p>
+              <a href="apply.html" class="text-link">
+                Explore opportunities <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="production-card">
+            <div class="production-image">
+              <img
+                src="https://images.pexels.com/photos/758744/pexels-photo-758744.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Professional television and studio production"
+                loading="lazy">
+              <span class="production-tag">Television</span>
+            </div>
+
+            <div class="production-body">
+              <h3>Television & Series</h3>
+              <p>
+                Discover the creative roles involved in television,
+                streaming series and episodic productions.
+              </p>
+              <a href="apply.html" class="text-link">
+                Explore opportunities <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="production-card">
+            <div class="production-image">
+              <img
+                src="https://images.pexels.com/photos/3379943/pexels-photo-3379943.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Creative film crew working on a production"
+                loading="lazy">
+              <span class="production-tag">Independent</span>
+            </div>
+
+            <div class="production-body">
+              <h3>Independent Productions</h3>
+              <p>
+                Discover opportunities from independent filmmakers,
+                creative studios and production teams.
+              </p>
+              <a href="apply.html" class="text-link">
+                Explore opportunities <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="section-footnote">
+          Production categories are industry areas, not a claim of official
+          affiliation with any studio, production company or film franchise.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section section-soft" id="categories">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Find your place</span>
+          <h2>Opportunities Across Every Department</h2>
+          <p>
+            The entertainment industry depends on more than the people
+            appearing on screen. Explore the different areas of production.
+          </p>
+        </div>
+
+        <div class="category-grid">
+
+          <a href="apply.html" class="category-card">
+            <div class="category-icon"><i data-lucide="users"></i></div>
+            <div>
+              <h3>Actors & Actresses</h3>
+              <p>Film, television and supporting roles.</p>
+            </div>
+          </a>
+
+          <a href="apply.html" class="category-card">
+            <div class="category-icon"><i data-lucide="swords"></i></div>
+            <div>
+              <h3>Action & Stunts</h3>
+              <p>Stunt performers and action specialists.</p>
+            </div>
+          </a>
+
+          <a href="apply.html" class="category-card">
+            <div class="category-icon"><i data-lucide="pen-tool"></i></div>
+            <div>
+              <h3>Scriptwriters</h3>
+              <p>Screenwriting, dialogue and story development.</p>
+            </div>
+          </a>
+
+          <a href="apply.html" class="category-card">
+            <div class="category-icon"><i data-lucide="brush"></i></div>
+            <div>
+              <h3>Makeup & Hair</h3>
+              <p>Makeup artists, hair stylists and special effects.</p>
+            </div>
+          </a>
+
+          <a href="apply.html" class="category-card">
+            <div class="category-icon"><i data-lucide="clapperboard"></i></div>
+            <div>
+              <h3>Directing & Production</h3>
+              <p>Directors, producers and production teams.</p>
+            </div>
+          </a>
+
+          <a href="apply.html" class="category-card">
+            <div class="category-icon"><i data-lucide="camera"></i></div>
+            <div>
+              <h3>Camera & Cinematography</h3>
+              <p>Camera operators and cinematographers.</p>
+            </div>
+          </a>
+
+          <a href="apply.html" class="category-card">
+            <div class="category-icon"><i data-lucide="shirt"></i></div>
+            <div>
+              <h3>Costume & Styling</h3>
+              <p>Wardrobe, costume and styling departments.</p>
+            </div>
+          </a>
+
+          <a href="apply.html" class="category-card">
+            <div class="category-icon"><i data-lucide="music"></i></div>
+            <div>
+              <h3>Sound & Music</h3>
+              <p>Sound design, composers and audio teams.</p>
+            </div>
+          </a>
+
+          <a href="apply.html" class="category-card">
+            <div class="category-icon"><i data-lucide="film"></i></div>
+            <div>
+              <h3>Editing & VFX</h3>
+              <p>Video editors and visual effects artists.</p>
+            </div>
+          </a>
+
+          <a href="apply.html" class="category-card">
+            <div class="category-icon"><i data-lucide="lightbulb"></i></div>
+            <div>
+              <h3>Lighting & Set Design</h3>
+              <p>Lighting technicians and art departments.</p>
+            </div>
+          </a>
+
+          <a href="apply.html" class="category-card">
+            <div class="category-icon"><i data-lucide="mic"></i></div>
+            <div>
+              <h3>Voice & Presenting</h3>
+              <p>Voice actors, presenters and narrators.</p>
+            </div>
+          </a>
+
+          <a href="apply.html" class="category-card">
+            <div class="category-icon"><i data-lucide="briefcase-business"></i></div>
+            <div>
+              <h3>Production Support</h3>
+              <p>Coordinators, assistants and crew support.</p>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+
+        <div class="about-image">
+          <img
+            src="https://images.pexels.com/photos/8088381/pexels-photo-8088381.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Camera crew working behind the scenes on a film set"
+            loading="lazy">
+
+          <div class="about-image-caption">
+            <strong>Every role matters.</strong>
+            <span>On camera. Behind the camera. Behind the story.</span>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <span class="eyebrow">About the platform</span>
+
+          <h2>Connecting Creative Talent With Opportunity</h2>
+
+          <p>
+            Hollywood Global Casting is designed as a discovery and
+            application platform for people interested in film,
+            television and entertainment production.
+          </p>
+
+          <p>
+            We recognise that every successful production relies on
+            a wide range of creative and technical professionals.
+            Our goal is to make it easier for people to explore
+            opportunities across those departments.
+          </p>
+
+          <div class="about-points">
+
+            <div class="about-point">
+              <i data-lucide="globe-2"></i>
+              <div>
+                <strong>International outlook</strong>
+                <span>Explore opportunities across different markets and production environments.</span>
+              </div>
+            </div>
+
+            <div class="about-point">
+              <i data-lucide="users"></i>
+              <div>
+                <strong>Multiple creative disciplines</strong>
+                <span>From performers to writers, technicians and production professionals.</span>
+              </div>
+            </div>
+
+            <div class="about-point">
+              <i data-lucide="user-check"></i>
+              <div>
+                <strong>Application-focused</strong>
+                <span>Submit your details for consideration when opportunities are available.</span>
+              </div>
+            </div>
+
+          </div>
+
+          <a href="apply.html" class="btn btn-dark">
+            Start Your Application <i data-lucide="arrow-right"></i>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Entertainment News -->
+    <section class="section section-soft" id="news">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">The entertainment desk</span>
+          <h2>Latest Entertainment News</h2>
+          <p>
+            Follow film, television, celebrity and entertainment-industry
+            headlines from established entertainment publications.
+          </p>
+        </div>
+
+        <div class="news-topline">
+          <div class="news-status">
+            <span class="live-dot"></span>
+            <span id="newsStatus">Connecting to entertainment news sources...</span>
+          </div>
+
+          <div class="news-actions">
+            <button class="news-refresh" id="refreshNews" type="button">
+              <i data-lucide="refresh-cw"></i>
+              Refresh headlines
+            </button>
+          </div>
+        </div>
+
+        <div class="news-filters" id="newsFilters">
+          <button class="news-filter active" data-filter="all">All News</button>
+          <button class="news-filter" data-filter="film">Film</button>
+          <button class="news-filter" data-filter="television">Television</button>
+          <button class="news-filter" data-filter="celebrity">Celebrity</button>
+          <button class="news-filter" data-filter="industry">Industry</button>
+        </div>
+
+        <div class="news-grid" id="newsGrid">
+          <div class="news-state">
+            <i data-lucide="radio"></i>
+            <strong>Loading entertainment headlines</strong>
+            <span>Fetching the latest available stories from our news sources.</span>
+          </div>
+        </div>
+
+        <p class="news-disclaimer">
+          News headlines and excerpts are provided by external publishers.
+          Stories open on their original publication websites. Images, where
+          supplied by a publisher's feed, remain the property of their
+          respective owners. Availability depends on the external feed service.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- Application Process -->
+    <section class="section" id="process">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">How it works</span>
+          <h2>Your Application Journey</h2>
+          <p>
+            A straightforward process to help you introduce your skills
+            and express interest in relevant opportunities.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <div class="process-card">
+            <div class="process-number">01</div>
+            <h3>Choose Your Department</h3>
+            <p>Select the creative or production category that best describes your skills.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">02</div>
+            <h3>Complete Your Details</h3>
+            <p>Provide your personal information, experience and relevant professional details.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">03</div>
+            <h3>Submit Your Application</h3>
+            <p>Send your application for review through the available application process.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">04</div>
+            <h3>Await Communication</h3>
+            <p>Where a suitable opportunity exists, follow the instructions provided for next steps.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <span class="eyebrow">Your next chapter</span>
+        <h2>Ready to Take Your Place?</h2>
+        <p>
+          Whether your talent is in front of the camera or behind the scenes,
+          take the next step and introduce yourself.
+        </p>
+        <a href="apply.html" class="btn btn-gold">
+          Apply Now <i data-lucide="arrow-up-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="section section-soft" id="faq">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Need to know</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>
+            A few helpful answers before you submit your application.
+          </p>
+        </div>
+
+        <div class="faq-list">
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Who can apply?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              People interested in acting, writing, directing, production,
+              technical crew and other entertainment-related disciplines
+              can explore the relevant application categories. Specific
+              eligibility depends on each opportunity.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Do I need professional experience?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Not every opportunity has the same experience requirements.
+              Some roles may require professional credits, while others
+              may consider emerging talent. Always check the requirements
+              of the specific opportunity.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Can I apply for more than one department?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              You can express interest in different disciplines where your
+              skills and experience are relevant. Make sure the information
+              you provide accurately reflects your abilities.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Does submitting an application guarantee a role?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              No. Submitting an application does not guarantee an audition,
+              interview, selection or employment. Each opportunity has its
+              own review and selection process.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Is Hollywood Global Casting officially affiliated with Hollywood studios?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              The platform should not be understood as an official
+              representative of a studio, film franchise, union or
+              production company unless a specific partnership is
+              expressly identified and verified.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Will I have to pay to get a role?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Be cautious of anyone promising guaranteed roles in exchange
+              for money. Verify the identity of the production company and
+              the legitimacy of any request before paying fees or sharing
+              sensitive personal information.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#home" class="brand">
+            <div class="brand-mark">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Hollywood-sign.jpg?width=700"
+                alt="The Hollywood Sign"
+              >
+            </div>
+            <div class="brand-name">
+              <strong>HOLLYWOOD GLOBAL</strong>
+              <span>CASTING</span>
+            </div>
+          </a>
+
+          <p class="footer-description">
+            A platform for discovering creative opportunities across
+            film, television and entertainment production.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="#productions">Productions</a>
+          <a href="#categories">Opportunities</a>
+          <a href="#about">About Us</a>
+          <a href="#news">Entertainment News</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Applications</h4>
+          <a href="apply.html">Apply Now</a>
+          <a href="#process">How It Works</a>
+          <a href="#faq">FAQs</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Information</h4>
+          <a href="#about">About the Platform</a>
+          <a href="#faq">Application Guidance</a>
+          <a href="#faq">Safety Information</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Hollywood Global Casting. All rights reserved.</span>
+        <span>Independent casting discovery platform.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Render Lucide SVG icons
+    function renderIcons() {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    renderIcons();
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.innerHTML = isOpen
+        ? '<i data-lucide="x"></i>'
+        : '<i data-lucide="menu"></i>';
+      renderIcons();
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = '<i data-lucide="menu"></i>';
+        renderIcons();
+      });
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const wasOpen = item.classList.contains("open");
+
+        document.querySelectorAll(".faq-item").forEach(faq => {
+          faq.classList.remove("open");
+        });
+
+        if (!wasOpen) {
+          item.classList.add("open");
+        }
+      });
+    });
+
+    // -------------------------------------------------
+    // AUTOMATIC ENTERTAINMENT NEWS
+    // RSS feeds are converted to JSON by RSS2JSON.
+    // -------------------------------------------------
+
+    const newsGrid = document.getElementById("newsGrid");
+    const newsStatus = document.getElementById("newsStatus");
+    const refreshButton = document.getElementById("refreshNews");
+    const filterButtons = document.querySelectorAll(".news-filter");
+
+    const NEWS_FEEDS = [
+      {
+        name: "Variety",
+        url: "https://variety.com/feed/"
+      },
+      {
+        name: "The Hollywood Reporter",
+        url: "https://www.hollywoodreporter.com/feed/"
+      },
+      {
+        name: "Deadline",
+        url: "https://deadline.com/feed/"
+      }
+    ];
+
+    const FALLBACK_NEWS_IMAGE =
+      "https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg?auto=compress&cs=tinysrgb&w=900";
+
+    let allNews = [];
+    let activeNewsFilter = "all";
+    let isLoadingNews = false;
+
+    function escapeHTML(value) {
+      return String(value || "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]);
+    }
+
+    function stripHTML(value) {
+      const element = document.createElement("div");
+      element.innerHTML = value || "";
+      return (element.textContent || element.innerText || "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function getNewsCategory(text) {
+      const value = (text || "").toLowerCase();
+
+      if (/celebrity|actor|actress|star|dating|marriage|relationship|singer|red carpet/.test(value)) {
+        return "celebrity";
+      }
+
+      if (/television|tv show|series|streaming|netflix|hbo|disney\+|prime video|episode/.test(value)) {
+        return "television";
+      }
+
+      if (/box office|movie|film|cinema|filmmaker|director|screenplay|trailer/.test(value)) {
+        return "film";
+      }
+
+      return "industry";
+    }
+
+    function formatNewsDate(dateValue) {
+      if (!dateValue) return "Latest update";
+
+      const date = new Date(dateValue);
+
+      if (Number.isNaN(date.getTime())) {
+        return "Latest update";
+      }
+
+      return date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+    }
+
+    function renderNews() {
+      const filtered = activeNewsFilter === "all"
+        ? allNews
+        : allNews.filter(item => item.category === activeNewsFilter);
+
+      if (!filtered.length) {
+        newsGrid.innerHTML = `
+          <div class="news-state">
+            <i data-lucide="newspaper"></i>
+            <strong>No stories in this category yet</strong>
+            <span>Try another category or refresh the headlines.</span>
+          </div>
+        `;
+        renderIcons();
+        return;
+      }
+
+      newsGrid.innerHTML = filtered.slice(0, 12).map(item => {
+        const safeTitle = escapeHTML(item.title);
+        const safeSource = escapeHTML(item.source);
+        const safeDate = escapeHTML(item.date);
+        const safeDescription = escapeHTML(item.description);
+        const safeUrl = escapeHTML(item.link);
+        const safeImage = escapeHTML(item.image || FALLBACK_NEWS_IMAGE);
+
+        return `
+          <article class="news-card">
+            <div class="news-image">
+              <img
+                src="${safeImage}"
+                alt="${safeTitle}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${FALLBACK_NEWS_IMAGE}'">
+            </div>
+
+            <div class="news-content">
+              <div class="news-meta">
+                <span class="news-source">${safeSource}</span>
+                <span class="news-date">${safeDate}</span>
+              </div>
+
+              <h3>${safeTitle}</h3>
+
+              <p>${safeDescription || "Read the original report for the full story and details."}</p>
+
+              <a
+                class="news-read"
+                href="${safeUrl}"
+                target="_blank"
+                rel="noopener noreferrer">
+                Read full story <i data-lucide="external-link"></i>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      renderIcons();
+    }
+
+    async function fetchOneFeed(feed) {
+      const endpoint =
+        "https://api.rss2json.com/v1/api.json?rss_url=" +
+        encodeURIComponent(feed.url);
+
+      const response = await fetch(endpoint);
+
+      if (!response.ok) {
+        throw new Error("Could not retrieve " + feed.name);
+      }
+
+      const data = await response.json();
+
+      if (data.status !== "ok" || !Array.isArray(data.items)) {
+        throw new Error("Invalid feed from " + feed.name);
+      }
+
+      return data.items.map(item => {
+        const description = stripHTML(
+          item.description || item.content || ""
+        );
+
+        const title = stripHTML(item.title || "");
+        const combinedText = title + " " + description;
+
+        let image = item.thumbnail || "";
+
+        if (!image && item.enclosure && item.enclosure.link) {
+          image = item.enclosure.link;
+        }
+
+        if (!image) {
+          const imageMatch = (
+            item.description || item.content || ""
+          ).match(/<img[^>]+src=["']([^"']+)["']/i);
+
+          if (imageMatch) image = imageMatch[1];
+        }
+
+        return {
+          title,
+          description: description.slice(0, 155),
+          link: item.link || "#",
+          source: feed.name,
+          date: formatNewsDate(item.pubDate),
+          rawDate: item.pubDate || "",
+          image,
+          category: getNewsCategory(combinedText)
+        };
+      }).filter(item => item.title && item.link !== "#");
+    }
+
+    async function loadEntertainmentNews() {
+      if (isLoadingNews) return;
+
+      isLoadingNews = true;
+      refreshButton.classList.add("loading");
+      newsStatus.textContent = "Updating entertainment headlines...";
+
+      if (!allNews.length) {
+        newsGrid.innerHTML = `
+          <div class="news-state">
+            <i data-lucide="loader-circle"></i>
+            <strong>Loading the latest stories</strong>
+            <span>Please wait while the news feeds are checked.</span>
+          </div>
+        `;
+        renderIcons();
+      }
+
+      try {
+        const results = await Promise.allSettled(
+          NEWS_FEEDS.map(fetchOneFeed)
+        );
+
+        const successfulFeeds = results.filter(
+          result => result.status === "fulfilled"
+        );
+
+        const combined = successfulFeeds.flatMap(
+          result => result.value
+        );
+
+        const uniqueStories = new Map();
+
+        combined.forEach(item => {
+          const key = item.link || item.title;
+          if (!uniqueStories.has(key)) {
+            uniqueStories.set(key, item);
+          }
+        });
+
+        allNews = Array.from(uniqueStories.values())
+          .sort((a, b) => {
+            const dateA = new Date(a.rawDate || 0).getTime();
+            const dateB = new Date(b.rawDate || 0).getTime();
+            return dateB - dateA;
+          });
+
+        if (!allNews.length) {
+          throw new Error("No news feeds returned usable stories.");
+        }
+
+        const feedCount = successfulFeeds.length;
+
+        newsStatus.textContent =
+          "Updated " + new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+          }) + " · " + feedCount + " of " + NEWS_FEEDS.length + " sources connected";
+
+        renderNews();
+
+      } catch (error) {
+        console.error("Entertainment news error:", error);
+
+        newsStatus.textContent = "News feed temporarily unavailable";
+
+        if (!allNews.length) {
+          newsGrid.innerHTML = `
+            <div class="news-state">
+              <i data-lucide="wifi-off"></i>
+              <strong>Headlines are temporarily unavailable</strong>
+              <span>
+                The external news service did not respond.
+                Please try refreshing in a moment.
+              </span>
+            </div>
+          `;
+          renderIcons();
+        } else {
+          renderNews();
+        }
+
+      } finally {
+        isLoadingNews = false;
+        refreshButton.classList.remove("loading");
+      }
+    }
+
+    // News category filters
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        activeNewsFilter = button.dataset.filter;
+        renderNews();
+      });
+    });
+
+    // Manual refresh
+    refreshButton.addEventListener("click", loadEntertainmentNews);
+
+    // Initial news load
+    loadEntertainmentNews();
+
+    // Refresh headlines every 15 minutes
+    setInterval(loadEntertainmentNews, 15 * 60 * 1000);
+
+  </script>
+
+</body>
+</html>
