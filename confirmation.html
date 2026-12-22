@@ -8,6 +8,7 @@
 <title>Verify Email | Hollywood Global Casting</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./public-config.js"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -477,15 +478,23 @@ Your creative journey starts here.
 <script>
 /* SUPABASE CONFIGURATION */
 
-const SUPABASE_URL =
-"https://bdshevcsppdthqpiqgvd.supabase.co";
+if (!window.supabase) {
+  throw new Error("Supabase SDK failed to load. Please refresh the page.");
+}
 
-const SUPABASE_PUBLISHABLE_KEY =
-"sb_publishable_GZmYYR1Y88Us-IHZ7HdyLA_iBkL0y19";
+if (
+  !window.HGC_CONFIG ||
+  !window.HGC_CONFIG.supabaseUrl ||
+  !window.HGC_CONFIG.supabasePublishableKey
+) {
+  throw new Error(
+    "Supabase configuration is missing. Check the Vercel environment variables and redeploy."
+  );
+}
 
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY,
+  window.HGC_CONFIG.supabaseUrl,
+  window.HGC_CONFIG.supabasePublishableKey,
   {
     auth: {
       persistSession: true,
