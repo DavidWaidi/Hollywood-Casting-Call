@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/generate-config.mjs"
+    "build": "node generate-config.mjs"
   }
 }
