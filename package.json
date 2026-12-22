@@ -1,0 +1,9 @@
+
+{
+  "name": "hollywood-global-casting",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generate-config.mjs"
+  }
+}
