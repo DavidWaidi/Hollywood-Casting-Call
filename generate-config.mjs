@@ -26,9 +26,6 @@ if (parsedUrl.protocol !== "https:") {
   process.exit(1);
 }
 
-// Only browser-safe configuration belongs here.
-// Never expose a Supabase secret or service_role key.
-
 const publicConfig = {
   supabaseUrl,
   supabasePublishableKey
@@ -38,7 +35,7 @@ const output =
   `window.HGC_CONFIG = Object.freeze(${JSON.stringify(publicConfig)});\n`;
 
 await writeFile(
-  new URL("../public-config.js", import.meta.url),
+  new URL("./public-config.js", import.meta.url),
   output,
   "utf8"
 );
