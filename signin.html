@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Sign in to your Hollywood Global Casting applicant account.">
+<title>Sign In | Hollywood Global Casting</title>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./public-config.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --white:#fff;--paper:#f7f8fa;--ink:#17191d;--muted:#737982;
+  --line:#e5e7eb;--gold:#b89452;--gold-dark:#96743a;--navy:#172333;
+  --success:#16845b;--danger:#a43d3d;--shadow:0 15px 45px rgba(20,27,38,.08)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;color:var(--ink);background:#fff;line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.announcement{background:var(--navy);color:#fff;text-align:center;padding:8px 15px;font-size:11px;letter-spacing:.4px}
+.announcement strong{color:#e4c58e;margin-right:5px}
+.header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0;flex-shrink:0}
+.brand-mark{width:185px;height:62px;flex-shrink:0;overflow:hidden;display:block;border-radius:5px;background:#f4f4f4}
+.brand-mark img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.brand-name{display:flex;flex-direction:column;line-height:1.15}
+.brand-name strong{font-size:13px;letter-spacing:1.2px;font-weight:800}
+.brand-name span{color:var(--muted);font-size:9px;letter-spacing:2.4px;margin-top:5px}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--gold-dark);font-size:12px;font-weight:800;transition:.25s}
+.back svg{width:16px;height:16px}
+.back:hover{color:var(--ink);transform:translateX(-3px)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:64px 18px 76px;background:linear-gradient(180deg,#fff 0%,#f8f9fb 100%)}
+.signin-wrap{width:min(100%,510px)}
+.intro{text-align:center;margin-bottom:27px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold-dark);text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:800;margin-bottom:11px}
+.eyebrow::before,.eyebrow::after{content:"";width:23px;height:1px;background:var(--gold)}
+h1{font-family:"Playfair Display",serif;font-size:clamp(34px,6vw,45px);line-height:1.16;letter-spacing:-.5px;margin-bottom:10px}
+.intro p{color:var(--muted);font-size:13px;max-width:410px;margin:auto;line-height:1.8}
+.signin-card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:36px;box-shadow:var(--shadow)}
+.card-heading{font-family:"Playfair Display",serif;font-size:23px;margin-bottom:5px}
+.card-copy{color:var(--muted);font-size:12px;margin-bottom:25px}
+.field label{display:block;font-size:11px;font-weight:700;color:#424750;margin-bottom:9px}
+.field input{width:100%;background:#fbfcfd;border:1px solid #dfe3e8;color:var(--ink);padding:14px;font-family:inherit;font-size:13px;border-radius:5px;outline:none;transition:border-color .25s,box-shadow .25s}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,148,82,.12);background:#fff}
+.field input:disabled{opacity:.65;cursor:not-allowed}
+.hint{color:#858b94;font-size:10px;margin-top:8px;line-height:1.6}
+.submit{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;background:var(--gold);border:1px solid var(--gold);border-radius:5px;color:#fff;font-size:11px;font-weight:800;letter-spacing:1.7px;cursor:pointer;transition:all .25s ease;box-shadow:0 7px 20px rgba(184,148,82,.15);margin-top:21px}
+.submit:hover:not(:disabled){background:var(--gold-dark);border-color:var(--gold-dark);transform:translateY(-1px)}
+.submit:disabled{opacity:.65;cursor:not-allowed}
+.secondary{display:none;width:100%;background:transparent;border:0;color:var(--gold-dark);font-size:11px;font-weight:800;cursor:pointer;margin-top:17px}
+.secondary:hover{text-decoration:underline}
+#message{display:none;margin-top:19px;padding:14px 16px;border-radius:5px;font-size:11px;line-height:1.7;white-space:pre-line}
+#message.success{display:block;background:#f1f8f3;border:1px solid #cfe5d5;border-left:3px solid var(--success);color:#315b3e}
+#message.error{display:block;background:#fff5f4;border:1px solid #f0d4d1;border-left:3px solid var(--danger);color:#8b3732}
+.card-bottom{text-align:center;border-top:1px solid var(--line);margin-top:25px;padding-top:20px;color:var(--muted);font-size:11px}
+.card-bottom a{color:var(--gold-dark);font-weight:800;margin-left:4px}
+.card-bottom a:hover{text-decoration:underline}
+.security-note{display:flex;align-items:center;justify-content:center;gap:8px;color:#858b94;font-size:10px;margin-top:18px}
+.security-note svg{width:14px;height:14px;color:var(--gold-dark)}
+.footer{background:#111a25;color:#fff;padding:43px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;padding-bottom:32px}
+.footer .brand-name strong{color:#fff}
+.footer .brand-name span{color:rgba(255,255,255,.5)}
+.footer-description{color:rgba(255,255,255,.58);font-size:12px;max-width:310px;margin-top:15px}
+.footer-column h4{color:#e2c18a;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:14px}
+.footer-column a{display:block;width:fit-content;color:rgba(255,255,255,.65);font-size:12px;margin-bottom:9px;transition:.2s}
+.footer-column a:hover{color:#e2c18a}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;color:rgba(255,255,255,.45);font-size:10px}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr 1fr;gap:26px 20px}.footer-brand{grid-column:1/-1}}
+@media(max-width:520px){.container{width:calc(100% - 30px)}.nav{min-height:72px}.brand{gap:8px}.brand-mark{width:112px;height:45px}.brand-name strong{font-size:9px;letter-spacing:.8px}.brand-name span{font-size:7px;letter-spacing:1.8px}.back{font-size:10px;gap:5px}.back svg{width:14px;height:14px}main{padding:45px 15px 55px}.signin-card{padding:25px 20px}.footer-grid{gap:24px 16px}.footer-bottom{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="announcement">
+  <strong>HOLLYWOOD GLOBAL CASTING</strong>
+  Discover opportunities across film, television and entertainment.
+</div>
+
+<header class="header">
+  <div class="container nav">
+    <a href="index.html" class="brand" aria-label="Hollywood Global Casting home">
+      <div class="brand-mark">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hollywood-sign.jpg?width=700" alt="The Hollywood Sign">
+      </div>
+      <div class="brand-name">
+        <strong>HOLLYWOOD GLOBAL</strong>
+        <span>CASTING</span>
+      </div>
+    </a>
+    <a href="index.html" class="back"><i data-lucide="arrow-left"></i>Back to Homepage</a>
+  </div>
+</header>
+
+<main>
+  <section class="signin-wrap">
+    <div class="intro">
+      <div class="eyebrow">APPLICANT ACCOUNT ACCESS</div>
+      <h1>Welcome <span style="color:var(--gold-dark)">Back.</span></h1>
+      <p>Sign in to continue to your Hollywood Global Casting applicant profile.</p>
+    </div>
+
+    <div class="signin-card">
+      <h2 class="card-heading">Sign In To Your Account</h2>
+      <p class="card-copy" id="cardCopy">Enter the email address you used when submitting your application. We'll send you a secure sign-in code.</p>
+
+      <form id="signinForm">
+        <div class="field">
+          <label for="email">EMAIL ADDRESS</label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+        </div>
+
+        <div class="field" id="codeField" style="display:none;margin-top:20px">
+          <label for="code">SIX-DIGIT SIGN-IN CODE</label>
+          <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter your 6-digit code">
+          <p class="hint">Check your inbox and spam folder. The code is sent to the email address above.</p>
+        </div>
+
+        <button class="submit" id="submitButton" type="submit">SEND SIGN-IN CODE <i data-lucide="arrow-right"></i></button>
+        <button class="secondary" id="resendButton" type="button">RESEND CODE</button>
+      </form>
+
+      <div id="message" role="status" aria-live="polite"></div>
+
+      <div class="card-bottom">New to Hollywood Global Casting? <a href="apply.html">Submit an application</a></div>
+    </div>
+
+    <div class="security-note"><i data-lucide="shield-check"></i>Your account access is protected by email verification.</div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand" aria-label="Hollywood Global Casting home">
+          <div class="brand-mark"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hollywood-sign.jpg?width=700" alt="The Hollywood Sign"></div>
+          <div class="brand-name"><strong>HOLLYWOOD GLOBAL</strong><span>CASTING</span></div>
+        </a>
+        <p class="footer-description">A platform for discovering creative opportunities across film, television and entertainment production.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="index.html#productions">Productions</a>
+        <a href="index.html#opportunities">Opportunities</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#news">Entertainment News</a>
+      </div>
+      <div class="footer-column">
+        <h4>Applications</h4>
+        <a href="apply.html">Apply Now</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#faqs">FAQs</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Hollywood Global Casting. All rights reserved.</span>
+      <span>Independent casting discovery platform.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+if (!window.supabase) {
+  throw new Error("Supabase SDK failed to load. Please refresh the page.");
+}
+if (!window.HGC_CONFIG || !window.HGC_CONFIG.supabaseUrl || !window.HGC_CONFIG.supabasePublishableKey) {
+  throw new Error("Supabase configuration is missing. Check the Vercel environment variables and redeploy.");
+}
+
+const supabaseClient = window.supabase.createClient(
+  window.HGC_CONFIG.supabaseUrl,
+  window.HGC_CONFIG.supabasePublishableKey
+);
+
+if (window.lucide) lucide.createIcons();
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const form = document.getElementById("signinForm");
+const emailInput = document.getElementById("email");
+const codeInput = document.getElementById("code");
+const codeField = document.getElementById("codeField");
+const submitButton = document.getElementById("submitButton");
+const resendButton = document.getElementById("resendButton");
+const messageBox = document.getElementById("message");
+const cardCopy = document.getElementById("cardCopy");
+let codeSent = false;
+
+function showMessage(message, type) {
+  messageBox.textContent = message;
+  messageBox.className = type;
+}
+function setBusy(busy, label) {
+  submitButton.disabled = busy;
+  submitButton.innerHTML = busy ? label : (codeSent ? 'VERIFY SIGN-IN CODE <i data-lucide="arrow-right"></i>' : 'SEND SIGN-IN CODE <i data-lucide="arrow-right"></i>');
+  if (window.lucide) lucide.createIcons();
+}
+
+async function sendSignInCode() {
+  const email = emailInput.value.trim().toLowerCase();
+  if (!email) {
+    emailInput.reportValidity();
+    return;
+  }
+  setBusy(true, "SENDING CODE...");
+  messageBox.className = "";
+  messageBox.textContent = "";
+  try {
+    const { error } = await supabaseClient.auth.signInWithOtp({
+      email,
+      options: { shouldCreateUser: false }
+    });
+    if (error) throw error;
+    codeSent = true;
+    codeField.style.display = "block";
+    codeInput.required = true;
+    emailInput.readOnly = true;
+    cardCopy.textContent = "A sign-in code has been sent. Enter the six-digit code below to access your account.";
+    resendButton.style.display = "block";
+    submitButton.innerHTML = 'VERIFY SIGN-IN CODE <i data-lucide="arrow-right"></i>';
+    showMessage("SIGN-IN CODE SENT\nCheck your email inbox and spam folder for your six-digit code.", "success");
+    codeInput.focus();
+    if (window.lucide) lucide.createIcons();
+  } catch (error) {
+    console.error("Sign-in code error:", error);
+    showMessage(error.message || "We could not send a sign-in code. Please try again.", "error");
+  } finally {
+    submitButton.disabled = false;
+    if (window.lucide) lucide.createIcons();
+  }
+}
+
+async function verifySignInCode() {
+  const email = emailInput.value.trim().toLowerCase();
+  const token = codeInput.value.trim();
+  if (!/^\d{6}$/.test(token)) {
+    codeInput.setCustomValidity("Enter the six-digit code from your email.");
+    codeInput.reportValidity();
+    codeInput.setCustomValidity("");
+    return;
+  }
+  setBusy(true, "VERIFYING ACCOUNT...");
+  messageBox.className = "";
+  messageBox.textContent = "";
+  try {
+    const { data, error } = await supabaseClient.auth.verifyOtp({
+      email,
+      token,
+      type: "email"
+    });
+    if (error) throw error;
+    if (!data.session || !data.user) {
+      throw new Error("Your code was accepted, but no sign-in session was returned. Please try again.");
+    }
+    showMessage("SIGN-IN SUCCESSFUL\nOpening your applicant profile...", "success");
+    window.location.replace("profile.html");
+  } catch (error) {
+    console.error("Sign-in verification error:", error);
+    showMessage(error.message || "The code could not be verified. Request a new code and try again.", "error");
+    setBusy(false);
+  }
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (codeSent) await verifySignInCode();
+  else await sendSignInCode();
+});
+
+resendButton.addEventListener("click", async () => {
+  await sendSignInCode();
+});
+
+emailInput.addEventListener("input", () => {
+  if (codeSent) {
+    emailInput.readOnly = true;
+  }
+});
+</script>
+</body>
+</html>
