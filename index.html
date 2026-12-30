@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hollywood Global Casting | Where Talent Meets Opportunity</title>
+<link rel="preload" href="Inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><style>
+@font-face{font-family:Bodoni;src:url(hero/bodoni.ttf);font-display:swap}
+.premiere{position:relative;isolation:isolate;overflow:hidden;background:#070910;color:white;display:flex;align-items:center;min-height:clamp(550px,82svh,840px);padding:5vw 6vw 95px}
+.reel,.reel:after,.reel img{position:absolute;inset:0;width:100%;height:100%}
+.reel{overflow:hidden;pointer-events:none;z-index:-1;transform:translateY(var(--drift,0px));animation:focusPortrait 1.35s ease-out}
+.reel img{left:auto;width:66%;object-fit:cover;object-position:center 35%;opacity:0;visibility:hidden;transition:opacity .85s ease-in-out,visibility 0s .85s}
+.reel img.live{opacity:1;visibility:visible;transition-delay:0s}
+.reel:after{content:"";background:linear-gradient(90deg,#070910 34%,#07091094 48%,transparent 72%),linear-gradient(0deg,#040510bf,transparent 30%)}
+.billing{transform:translateY(var(--lift,0px))}
+.billing h1{font:400 clamp(4rem,min(7.2vw,11vh),9rem)/.99 Bodoni,Georgia,serif;letter-spacing:-.065em}
+.billing p{max-width:min(40vw,435px);margin:32px 0 24px;color:#f1eff3;animation:uncover .9s .4s both}
+.tickets,.credits,.takes{display:flex;align-items:center}
+.tickets{gap:24px;animation:uncover .9s .52s both;font-size:.9rem}
+.tickets .btn{background:white;color:#12131a;border-radius:6px;min-height:46px}
+.tickets a+a{text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffffff90}
+.credits{position:absolute;bottom:18px;left:6%;right:5%;justify-content:space-between}
+.credits small{font-size:.78rem;color:#eee}
+.takes button{width:38px;height:44px;display:grid;place-items:center}
+.takes button:before{content:"";width:85%;height:2px;background:#ffffff60;transition:background .4s}
+.takes button[aria-pressed=true]:before{background:white}
+.takes .playback:before{width:5px;height:12px;border-inline:2px solid;background:none}
+.takes .playback.stopped:before{width:0;height:0;border:6px solid transparent;border-left:10px solid white;border-right:0}
+@keyframes focusPortrait{from{filter:blur(8px);scale:1.055;opacity:.3}}
+@keyframes uncover{from{opacity:0;clip-path:inset(0 0 100%);transform:translateY(22px)}to{clip-path:inset(0);opacity:1;transform:none}}
+@media(max-width:760px){
+.premiere{align-items:end;min-height:min(88svh,800px);padding:clamp(185px,31svh,325px) 5% 76px}
+.reel img{width:100%;height:68%;object-position:center 32%}
+.reel img:nth-child(2){object-position:center 31%}
+.reel:after{background:linear-gradient(0deg,#070910 32%,#070910bb 47%,transparent 73%),linear-gradient(90deg,#07091061,transparent 75%)}
+.billing h1{font-size:clamp(2.25rem,10.8vw,4.7rem);line-height:1.04}
+.billing p{max-width:420px;margin:20px 0;font-size:1rem}
+.tickets{gap:15px;flex-wrap:wrap;font-size:.84rem}
+.tickets .btn{font-size:.84rem;padding:12px}
+.credits{left:5%;right:3%;bottom:9px}
+.credits small{font-size:.75rem}
+.takes button{width:clamp(24px,7vw,37px)}
+.takes .playback{width:36px}
+}
+@media(prefers-reduced-motion:reduce){.premiere *{animation:none!important;transition:none!important;transform:none!important}}
+.premiere .credits small{margin:0;text-align:left}
+
+.premiere{box-sizing:border-box}
+.billing{min-width:0}
+@media(max-width:760px){
+.tickets{gap:12px;font-size:clamp(.75rem,3.3vw,.88rem)}
+.tickets .btn{font-size:inherit}
+.credits small{max-width:45%}
+}
+.billing h1{display:grid}
+.billing h1 span{grid-area:1/1;opacity:0;transform:translateY(-.22em);transition:opacity .3s,transform .45s}
+.billing h1 span.active{opacity:1;transform:none;animation:headlineIn .85s both}
+@keyframes headlineIn{0%,30%{opacity:0;transform:translateY(.25em)}100%{opacity:1;transform:none}}
+</style><body><div class="top" id="home"><header><a class="brand" href="#home"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M23 2a21 21 0 1 0 0 42h24v-4H35A21 21 0 0 0 23 2M23 7a5 5 0 1 0 .01 0M12 15a5 5 0 1 0 .01 0M34 15a5 5 0 1 0 .01 0M16 28a5 5 0 1 0 .01 0M30 28a5 5 0 1 0 .01 0M23 21a2 2 0 1 0 .01 0"/></svg><div>Hollywood<span>Global Casting</span></div></a>
+<nav id="nav"><a href="#categories">Opportunities</a><a href="#process">How it works</a><a href="#about">About us</a><a href="#faq">FAQs</a><button class="login" onclick="access(1)">Client login</button></nav>
+<div class="row"><button class="login" onclick="access(1)">Client login</button><button class="btn" onclick="access()">Create account</button><button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav()">☰</button></div></header>
+<section class="premiere" aria-label="Hollywood Global Casting">
+<div class="reel" aria-hidden="true">
+<img class="live" fetchpriority="high" src="hero/0.webp" alt="">
+<img src="photos/0.webp" alt="">
+<img src="hero/4.webp" alt="">
+<img src="hero/7.webp" alt="">
+</div>
+<div class="billing">
+<h1><span class="active">Your<br>Talent.</span><span aria-hidden="true">Your<br>Story.</span><span aria-hidden="true">Your<br>Moment.</span><span aria-hidden="true">Your Next<br>Opportunity.</span></h1>
+<p>Explore opportunities in film, television and entertainment, on camera and behind the scenes.</p>
+<div class="tickets"><a class="btn" href="apply.html">Explore opportunities</a><a href="#showcase">Discover categories</a></div>
+</div>
+<div class="credits"><small>© Hollywood Global Casting</small><div class="takes" role="group" aria-label="Hero photographs"><button aria-label="Portrait 1" aria-pressed="true"></button><button aria-label="Portrait 2"></button><button aria-label="Portrait 3"></button><button aria-label="Portrait 4"></button><button class="playback" aria-label="Pause slideshow"></button></div></div>
+</section></div>
+<script src="hero/reel.js" defer></script>
+<section id="showcase" class="wrap">
+<div class="bar"><h2>Explore casting by department</h2><div class="controls"><button aria-label="Previous department" onclick="slide(-1)">‹</button><button aria-label="Next department" onclick="slide(1)">›</button></div></div>
+<div class="screen" aria-live="polite"></div><div class="choices"></div></section>
+<section class="center industry" id="productions"><h2>Connected to the World of Entertainment</h2>
+<div class="logos" aria-label="Industry landscape"></div><button class="pause" aria-label="Pause logo animation">Ⅱ</button><p>Discover opportunities across an international entertainment landscape featuring some of the world's most recognised film studios, television networks, production companies and advertising agencies.</p>
+<small>These names represent examples of the wider entertainment and advertising industry. Their inclusion does not imply an official partnership, endorsement or affiliation with Hollywood Global Casting.</small></section>
+<section class="light" id="journey"><div class="wrap"><div class="center"><div class="label">Your Journey Into the Industry</div><h2>Get Discovered. Get Connected.<br>Explore What's Possible.</h2><p class="lead">Hollywood Global Casting provides a platform where creative professionals can introduce their talent, establish their professional identity and position themselves for consideration across the entertainment industry.</p></div>
+<div class="split"><div class="panel"></div><div id="features">
+<details open><summary>Your Account. Your Professional Beginning.</summary><p>Once your registration has been reviewed and approved by our agency, you gain access to your personal Hollywood Global Casting account.</p><p>Your dashboard becomes your professional space to manage your profile, showcase your creative abilities, explore available opportunities and stay informed about developments concerning your account.</p></details>
+<details id="verification"><summary>Get Professionally Verified.</summary><p>Take the next step towards establishing your professional presence.</p><p>Our verification process helps confirm your identity and professional account status. Once the required verification process has been completed and approved by the agency, your account receives its verified status, giving your professional profile an additional level of authenticity.</p><p>Verification instructions and applicable fees are communicated directly through official agency correspondence.</p></details>
+<details><summary>Put Your Talent in the Spotlight.</summary><p>Your professional profile gives you an opportunity to present your skills, experience, creative interests and portfolio in one place.</p><p>Whether your speciality is acting, stunt performance, cinematography, writing, production or another creative discipline, your profile helps communicate what you bring to the industry.</p><p>Through relevant industry discovery and casting opportunities, your talent can be considered for suitable professional engagements.</p></details>
+<details><summary>Know When Your Profile Gets Noticed.</summary><p>Your professional journey doesn't have to happen silently.</p><p>When an identifiable industry representative views your profile, you can receive an email notification informing you of the activity.</p><div id="example"><div class="mail"><small>Example notification · New email</small><b>Hollywood Global Casting</b><br>Profile activity notification<strong>Subject: Your profile has been viewed</strong><br>Hello [First Name],<br><br>Good news! Your professional profile has recently been viewed by a representative associated with <b>[Company Name]</b>.<br><br>Sign in to your Hollywood Global Casting account to view your profile activity and stay updated on your professional journey.<br><br>Best regards,<br>Hollywood Global Casting Team</div></div></details></div></div></div></section>
+<section class="wrap" id="categories"><div class="center"><div class="label">Find Your Place</div><h2>Opportunities Across Every Department</h2><p class="lead">Explore roles across film, television and advertising. Choose a department to see what to prepare.</p></div>
+<div class="row filters" id="departments"></div><div class="grid cards"></div><p class="lead center">Whether you're an actor, stunt performer, filmmaker, writer, technician or creative specialist, your next opportunity could come from the skills and experience you bring to the industry.</p>
+<div class="scene"><h2>Every Role Matters.</h2><p>On camera. Behind the camera. Behind the story.</p></div></section>
+<section id="about" class="dark"><div class="wrap"><div class="center"><div class="label">About Hollywood Global Casting</div><h2>Discovering Talent.<br>Connecting Opportunities.</h2></div><div class="story"><p>Hollywood Global Casting is an international talent discovery and entertainment opportunity platform built to connect emerging and established creative professionals with opportunities across film, television, advertising and the wider entertainment industry.</p>
+<p>We believe exceptional talent exists everywhere. Behind every successful production are individuals with unique abilities, creative ambitions and stories waiting to be discovered. However, finding the right opportunities and getting noticed by the right industry professionals can be challenging.</p>
+<p>Our platform aims to bridge that gap.</p>
+<details><summary>A Platform for the Next Generation of Talent</summary><p>By providing creative professionals with a space to showcase their skills, professional experience and portfolios, we create opportunities for relevant industry professionals, production teams and casting representatives to discover talent across multiple creative disciplines.</p>
+<p>From actors and stunt performers to writers, directors, cinematographers, makeup artists and production specialists, we welcome individuals who have something valuable to contribute to the entertainment industry.</p>
+<p>The entertainment industry has countless stories of performers and creative professionals whose careers gained momentum after being discovered through the right production or opportunity.</p><p>Our vision is to create more pathways for that kind of discovery.</p><p>Whether you're taking your first steps into professional entertainment or looking to expand your existing career, Hollywood Global Casting gives you a platform to introduce your talent, explore opportunities and put your professional profile forward for consideration.</p><b>Your talent deserves to be seen. Your next opportunity deserves a chance.</b></details><div class="tag">Hollywood Global Casting — Where Talent Meets Opportunity.</div></div></div></section>
+<section class="light" id="process"><div class="wrap"><div class="center"><div class="label">How It Works</div><h2>Your Application Journey</h2><p class="lead">Introducing your talent to the entertainment industry begins with a few straightforward steps.</p></div><div class="grid steps"></div></div></section>
+<section class="cta center"><div class="wrap"><div class="label">Your Next Chapter</div><h2>Ready to Take Your Place?</h2><p class="lead">Your next opportunity could begin with a single step.</p><p class="lead">Whether you are an emerging performer, an experienced creative professional or someone working behind the scenes, Hollywood Global Casting gives you a platform to introduce your abilities and explore possibilities across the entertainment industry.<br><br><b>Your talent. Your ambition. Your opportunity.</b></p><div class="row actions"><button class="btn" onclick="access()">Create Your Account</button><a href="#categories" class="btn alt">Explore Opportunities</a></div></div></section>
+<section id="faq" class="wrap faq"><div class="label">Need to Know</div><h2>Frequently Asked Questions</h2>
+<details><summary>Who can apply?</summary><p>Anyone with an interest or professional skill in film, television, advertising or entertainment production can register, subject to the agency's application requirements.</p></details>
+<details><summary>Do I need professional experience?</summary><p>Not necessarily. Emerging talent and experienced professionals are welcome to introduce their skills and backgrounds.</p></details>
+<details><summary>Can I apply for more than one department?</summary><p>Yes. You can indicate multiple areas of interest that reflect your skills and professional abilities.</p></details>
+<details><summary>Does submitting an application guarantee a role?</summary><p>No. Applications and audition submissions are subject to review, selection criteria and the requirements of individual productions.</p></details>
+<details><summary>Is Hollywood Global Casting officially affiliated with Hollywood studios?</summary><p>Hollywood Global Casting operates as an independent talent discovery and opportunity platform. Any specific industry relationship or partnership will be identified separately where formally established.</p></details>
+<details id="safety"><summary>Will I have to pay to get a role?</summary><p>No payment guarantees employment, casting selection or a production contract. Any applicable account verification fees are communicated separately by the agency. Always verify official payment instructions.</p></details></section>
+<footer class="dark"><div class="wrap"><div class="foot"><div><em>Where Talent Meets Opportunity.</em><p>A platform for discovering creative talent and exploring opportunities across film, television, advertising and entertainment production.</p></div><div><b>Explore</b><a href="#productions">Productions</a><a href="#categories">Opportunities</a><a href="#about">About Us</a></div><div><b>Applications</b><button onclick="access()">Create an Account</button><button onclick="access(1)">Client Login</button><a href="#process">How It Works</a><a href="#faq">Frequently Asked Questions</a></div><div><b>Information</b><a href="#about">About the Platform</a><a href="#process">Application Guidance</a><a href="#verification" onclick="document.querySelector('#verification').open=true">Verification Information</a><a href="#safety" onclick="document.querySelector('#safety').open=true">Safety Information</a><button onclick="access(2)">Contact Us</button></div></div>
+<div class="bottom"><span>© 2026 Hollywood Global Casting. All rights reserved.</span><span>Independent talent discovery and casting opportunity platform.</span></div></div></footer>
+<dialog aria-labelledby="modalTitle"><button aria-label="Close" id="close">×</button><div id="content"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+$('.foot div').prepend($('.brand').cloneNode(true))
+function toggleNav(){let on=$('nav').classList.toggle('show');$('.menu').setAttribute('aria-expanded',on);$('.menu').textContent=on?'×':'☰'}
+$('nav').onclick=()=>{if($('nav').classList.contains('show'))toggleNav()}
+function pic(i){return '<div class="pic" style="background-image:url(photos/'+i+'.webp)"></div>'}
+const names=['NETFLIX','HBO','Disney','WARNER BROS.','UNIVERSAL','Paramount','Ogilvy','WPP','PUBLICIS']
+const marks=names.map((n,i)=>'<span><img src="logos/'+i+'.svg" alt="'+n+'"></span>')
+const extra=[["Prime Video", "logos/brand-0.svg"], ["Apple TV", "logos/brand-1.svg"], ["Hulu", "logos/brand-2.svg"], ["Disney+", "logos/brand-3.svg"], ["Pixar", "logos/brand-4.svg"], ["Marvel Studios", "logos/brand-5.svg"], ["Sony Pictures", "logos/brand-6.svg"], ["Columbia Pictures", "logos/brand-7.svg"], ["A24", "logos/brand-8.svg"], ["MGM", "logos/brand-9.svg"], ["20th Century Studios", "logos/brand-10.svg"], ["Casting Society", "logos/brand-11.png"], ["Peacock", "logos/brand-12.svg"], ["BBDO", "logos/brand-13.svg"], ["Dentsu", "logos/brand-14.svg"], ["McCann", "logos/brand-15.png"], ["Saatchi & Saatchi", "logos/brand-16.svg"], ["CAA", "logos/brand-17.svg"], ["United Talent Agency", "logos/brand-18.svg"], ["DreamWorks Animation", "logos/brand-19.svg"], ["BBC", "logos/brand-20.svg"], ["Lionsgate Studios", "logos/brand-21.svg"], ["Amazon MGM Studios", "logos/brand-22.svg"], ["Spotlight", "logos/brand-23.svg"], ["Havas", "logos/brand-24.svg"]]
+for(const [name,path] of extra)marks.push('<span><img src="'+path+'" alt="'+name+'"></span>')
+for(let i of [0,1,2]){
+ let group='<div>'+marks.filter((_,j)=>j%3===i).join('')+'</div>'
+ $('.logos').insertAdjacentHTML('beforeend','<div class="track" aria-hidden="false">'+group+group.replace('<div>','<div aria-hidden="true">')+'</div>')
+}
+function pause(stop){
+ $('.logos').classList.toggle('paused',stop)
+ $('.pause').textContent=stop?'▶':'Ⅱ'
+ $('.pause').setAttribute('aria-label',(stop?'Play':'Pause')+' logo animation')
+}
+pause(matchMedia('(prefers-reduced-motion:reduce)').matches)
+$('.pause').onclick=()=>pause(!$('.logos').classList.contains('paused'))
+const features=all('#features details')
+function feature(i){let mail=$(".mail");$('.panel').innerHTML=i===3?'':pic([2,11,0][i]);(i===3?$('.panel'):$('#example')).append(mail)}
+feature(0)
+features.forEach((d,i)=>d.ontoggle=()=>{if(d.open){features.forEach(x=>{if(x!==d)x.open=false});feature(i)}else if(!features.some(x=>x.open))feature(0)})
+const modal=$('dialog')
+$('#close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+function show(title,body,img=''){$('#content').innerHTML=img+'<h3 id="modalTitle">'+title+'</h3><p>'+body+'</p><a class="btn" href="#process" onclick="modal.close()">View application steps</a>';modal.showModal()}
+function access(i=0){show(['Create your account','Client login','Contact us'][i],['Registration is unavailable in this preview. You can explore departments and review the application process.','Client login is unavailable in this preview. Approved applicants will need their agency account to sign in.','Agency contact details have not yet been added to this preview. <a href="#faq" onclick="modal.close()"><u>Read the FAQs</u></a>.'][i])}
+const roles=[
+['Actors & Actresses','Film, television and supporting roles.',1,'A headshot and a short scene that shows your range'],
+['Action & Stunts','Stunt performers and action specialists.',1,'A stunt reel and a list of your training and certifications'],
+['Scriptwriters','Screenwriting, dialogue and story development.',2,'A short script sample and a logline'],
+['Makeup & Hair','Makeup artists, hair stylists and special effects.',2,'A portfolio of looks with notes on your techniques'],
+['Directing & Production','Directors, producers and production teams.',3,'A showreel or production credits describing your responsibilities'],
+['Camera & Cinematography','Camera operators and cinematographers.',3,'A reel highlighting your framing and lighting choices'],
+['Costume & Styling','Wardrobe, costume and styling departments.',2,'Costume sketches and photographs of completed looks'],
+['Sound & Music','Sound design, composers and audio teams.',4,'A short selection of original scores or sound mixes'],
+['Editing & VFX','Video editors and visual effects artists.',4,'An editing reel or before-and-after effects breakdown'],
+['Lighting & Set Design','Lighting technicians and art departments.',3,'Set photographs and lighting plans'],
+['Voice & Presenting','Voice actors, presenters and narrators.',1,'A voice demo or an on-camera presenting clip'],
+['Production Support','Coordinators, assistants and crew support.',3,'A list of credits and the tasks you handled on set']]
+const scenes=[['Camera & Cinematography',5],['Performance',0],['Creative',3],['Sound & Post',7]]
+let index=0
+function slide(delta){
+ index=(index+delta+scenes.length)%scenes.length
+ let [title,i]=scenes[index]
+ $('.screen').innerHTML='<div class="frame"><div class="still">'+(i===5?'':pic(i))+'</div><div class="guides"></div></div><div class="caption"><div class="dept">'+['Production','Performance','Creative','Sound & Post'][index]+'</div><h3>'+roles[i][0]+'</h3><p>'+roles[i][1]+'</p><button class="btn" onclick="showDepartment('+i+')">What to prepare</button></div>'
+ all('.choices button').forEach((b,k)=>b.setAttribute('aria-pressed',k===index))
+}
+scenes.forEach(([title],k)=>{let b=document.createElement('button');b.textContent=k?title:'Camera';b.onclick=()=>slide(k-index);$('.choices').append(b)})
+slide(0)
+const motion=matchMedia('(prefers-reduced-motion:reduce)')
+motion.addEventListener('change',e=>pause(e.matches))
+let startX
+$('.screen').addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true})
+$('.screen').addEventListener('touchend',e=>{let dx=startX-e.changedTouches[0].clientX;if(Math.abs(dx)>60)slide(Math.sign(dx))})
+function filters(id,labels,fn,k){$(id).replaceChildren(...labels.map((s,i)=>{let b=document.createElement('button');b.className='btn alt'+(i===k?' active':'');b.textContent=s;b.setAttribute('aria-pressed',i===k);b.onclick=()=>fn(i);return b}))}
+function filterRoles(k){filters('#departments',['All departments','Performance','Creative','Production','Sound & Post'],filterRoles,k);$('.cards').innerHTML=roles.map(([t,s,c],i)=>k&&c!==k?'':'<button onclick="showDepartment('+i+')"><span class="photo"><img loading="lazy" src="photos/'+i+'.webp" alt=""></span><span class="info"><strong>'+t+'</strong><span>'+s+'</span><span class="prepare">What to prepare</span></span></button>').join('')}
+function showDepartment(i){let [t,s,c,h]=roles[i];show(t,s+'<br><br><b>What to prepare</b><br>'+h+'.',pic(i))}
+filterRoles(0)
+$('.steps').innerHTML=[
+['Create Your Account','Register on Hollywood Global Casting and provide the information required to introduce yourself and your professional interests.'],
+['Receive Account Authorization','Your registration is reviewed by the agency. Once approved, you receive access to your personal client dashboard.'],
+['Complete Your Verification','Follow the verification instructions communicated by the agency to establish your verified professional account status.'],
+['Explore Opportunities','Discover relevant casting calls, production opportunities and professional engagements across your chosen departments.'],
+['Submit and Track Applications','Apply for suitable opportunities, submit requested audition materials and follow your application progress through your dashboard.'],
+['Stay Connected','Receive updates about auditions, additional requirements, selection decisions and professional engagements.']].map(([a,b],i)=>'<article><b>0'+(i+1)+'</b><h3>'+a+'</h3><p>'+b+'</p></article>').join('')
+const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('entered');reveal.unobserve(e.target)}}))
+all('section:not(#showcase),.grid,.split,.scene').forEach(el=>reveal.observe(el))
+</script></body></html>
