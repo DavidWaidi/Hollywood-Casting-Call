@@ -560,6 +560,22 @@ function renderProfile(){
   updateAvatar("profileAvatar"); updateAvatar("menuAvatar");
 }
 
+let photoUntil=0, photoPath="";
+async function loadPhoto(row){
+ try{
+ if(!row.headshot_path||row.status!=="approved")return;
+ try{if(localStorage.getItem("hgcApplicantPhoto_"+currentUser.id))return;}catch{}
+ if(photoPath===row.headshot_path&&Date.now()<photoUntil)return;
+ const {data,error}=await supabaseClient.storage.from("casting-files").createSignedUrl(row.headshot_path,3600);
+ if(error||!data||application!==row)return;
+ photoPath=row.headshot_path;photoUntil=Date.now()+3000000;
+ profile.photo=data.signedUrl;
+ ["homeAvatar","profileAvatar","menuAvatar"].forEach(updateAvatar);
+ }catch{
+  console.warn("Profile photo unavailable. Keeping the current avatar.");
+ }
+}
+
 async function loadApplicant(){
   try{
     const {data:{session},error:sessionError} = await supabaseClient.auth.getSession();
@@ -711,16 +727,7 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
   }
 });
 
-let refreshing=false, photoUntil=0, photoPath="";
-async function loadPhoto(row){
- if(!row.headshot_path||row.status!=="approved"||localStorage.getItem("hgcApplicantPhoto_"+currentUser.id))return;
- if(photoPath===row.headshot_path&&Date.now()<photoUntil)return;
- const {data,error}=await supabaseClient.storage.from("casting-files").createSignedUrl(row.headshot_path,3600);
- if(error||!data||application!==row)return;
- photoPath=row.headshot_path;photoUntil=Date.now()+3000000;
- profile.photo=data.signedUrl;
- ["homeAvatar","profileAvatar","menuAvatar"].forEach(updateAvatar);
-}
+let refreshing=false;
 async function syncStage(){
  if(refreshing||document.hidden||!application)return;
  refreshing=true;
