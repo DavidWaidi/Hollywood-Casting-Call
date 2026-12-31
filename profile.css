@@ -50,9 +50,9 @@ summary::-webkit-details-marker{display:none}
 .popover button:last-child{border-top:1px solid var(--line)}
 @media(max-width:800px){.layout{margin:16px auto 110px}.viewer,.feedhead{padding:15px}.viewer{gap:10px;font-size:13px}.viewer>span{width:36px}.viewer small{font-size:11px!important}.identity h2{font-size:20px}.tools button{padding:10px 12px}.avatar{width:84px;height:84px;margin-top:-42px}}
 body:not([data-stage="verified"]) .identity h2 svg,body:not([data-stage="approved"]) .verify,
-body:not([data-stage="pending"]) :is([data-review],[data-screen="priority"],#screen-application,#screen-priority),
+body:not([data-stage="pending"]) :is([data-review],#screen-application),
 body[data-stage="pending"] :is([data-member],[data-screen="home"],#screen-home,#screen-profile),
-body.rejected [data-screen="priority"],body[data-stage="loading"] :is(.mobile-nav,.sidebar,.top-actions),#homeVerification,.bio:empty{display:none!important}
+body.rejected [data-screen="boost"],body[data-stage="loading"] :is(.mobile-nav,.sidebar,.top-actions),#homeVerification,.bio:empty{display:none!important}
 #preview nav{display:flex;justify-content:center;gap:5px;margin:7px auto 18px}
 #preview a{border-radius:7px;padding:7px 13px;color:#354057;background:#e8ebf1}
 [data-stage="pending"] a[href$="=pending"],[data-stage="approved"] a[href$="=approved"],[data-stage="verified"] a[href$="=verified"]{background:#151821!important;color:white!important}
