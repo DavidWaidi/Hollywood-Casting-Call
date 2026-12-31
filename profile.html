@@ -123,7 +123,7 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
 <link rel="stylesheet" href="hub.css">
 </head>
 
-<body data-stage="loading">
+<body data-stage="loading" data-casting-paused>
 
 <div class="loader" id="loader">
   <span class="site-spinner" role="status" aria-label="Loading profile"></span>
@@ -147,7 +147,7 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
     <button class="nav-item active" data-screen="home" onclick="showScreen('home')"><i data-lucide="house"></i>Home</button>
 <button class="nav-item" data-screen="discover" data-member onclick="showScreen('discover')"><i data-lucide="compass"></i>Discover</button>
 <button class="nav-item" data-screen="tracking" data-member onclick="showScreen('tracking')"><i data-lucide="clipboard-list"></i>Applications</button>
-<button class="nav-item" data-screen="application" data-review onclick="showScreen('application')"><i data-lucide="clipboard-list"></i>Application</button>
+<button class="nav-item" data-screen="application" data-review onclick="showScreen('application')"><i data-lucide="house"></i>Home</button>
 <button class="nav-item" data-screen="boost" onclick="showScreen('boost')"><i data-lucide="zap"></i>Client Boost</button>
 <button class="nav-item" data-screen="profile" data-member onclick="showScreen('profile')"><i data-lucide="user-round"></i>My Profile</button>
 
@@ -169,7 +169,7 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
  <button onclick="showScreen('tracking')"><i data-lucide="mail"></i><strong id="inviteCount">–</strong><span>Invitations</span><small>From the agency</small></button>
  </div>
  <div id="hubAlert" role="status"></div>
- <div class="hub-head"><h2>For you</h2><button class="quiet" onclick="showScreen('discover')">Discover all →</button></div>
+ <div class="hub-head" data-board><h2>For you</h2><button class="quiet" onclick="showScreen('discover')">Discover all →</button></div>
  <div id="matches"><span class="site-spinner" role="status" aria-label="Loading opportunities"></span></div>
  <div class="hub-columns">
  <section id="views" class="hub-panel" tabindex="-1"><h2>Recent activity</h2><div id="activity"></div></section>
@@ -353,7 +353,7 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
   <button class="active" data-screen="home" onclick="showScreen('home')"><i data-lucide="house"></i><span>Home</span></button>
 <button data-screen="discover" data-member onclick="showScreen('discover')"><i data-lucide="compass"></i><span>Discover</span></button>
 <button data-screen="tracking" data-member onclick="showScreen('tracking')"><i data-lucide="clipboard-list"></i><span>Applications</span></button>
-<button data-screen="application" data-review onclick="showScreen('application')"><i data-lucide="clipboard-list"></i><span>Application</span></button>
+<button data-screen="application" data-review onclick="showScreen('application')"><i data-lucide="house"></i><span>Home</span></button>
 <button data-screen="boost" onclick="showScreen('boost')"><i data-lucide="zap"></i><span>Boost</span></button>
 <button data-screen="profile" data-member onclick="showScreen('profile')"><i data-lucide="user-round"></i><span>Profile</span></button>
 
@@ -391,6 +391,7 @@ function accountStage(row,user){
 function views(){
   if(document.body.dataset.stage==="pending") return;
   showScreen("home");
+  if(castingPaused())refreshViews();
   const section=$("views");
   section.focus({preventScroll:true});
   section.scrollIntoView({block:"start"});
@@ -423,6 +424,7 @@ function hideMessage(){
 
 function showScreen(screenName){
   const stage = document.body.dataset.stage;
+  if(castingPaused() && ["discover","tracking"].includes(screenName)) return;
   if(stage==="loading") return;
   if(screenName==="boost" && stage==="verified"){
     location.assign("boost.html");
@@ -547,6 +549,7 @@ function renderProfile(keepScreen=false){
   profile.department = row.department || "";
 
   const stage=accountStage(row,currentUser);
+  if(document.body.dataset.stage!==stage) resetViews();
   document.body.dataset.stage=stage;
   document.body.classList.toggle("rejected",row.status==="rejected");
   if(!keepScreen) showScreen(stage==="pending"?"application":"home");

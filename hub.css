@@ -81,3 +81,17 @@ body .mobile-nav button[data-screen=tracking]{flex:1.38}
  body .mobile-nav button{font-size:clamp(8px,2.5vw,11px)}
  .layout{margin-bottom:110px}
 }
+
+/* Remove data-casting-paused on the profile body to restore the casting board. */
+body[data-casting-paused] :is([data-screen="discover"],[data-screen="tracking"],[data-board],#matches,#screen-discover,#screen-tracking,#callDialog,.counts button:not(:first-child)){display:none!important}
+body[data-casting-paused] .counts button:first-child{
+  padding:24px 28px;background:linear-gradient(90deg,#101621 4%,#101621cf 36%,#10162112 95%),url(camera.webp) center 44%/cover;
+  color:white;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;border:none
+}
+body[data-casting-paused] .counts strong{grid-row:1/3;font-size:44px}
+body[data-casting-paused] .counts svg{display:none}
+body[data-casting-paused] .counts span{font-size:17px;margin:0}
+body[data-casting-paused] .counts small{display:block;color:#d5e1f4;font-size:12px}
+body[data-casting-paused] .hub-columns{align-items:start}
+#activity .hub-line strong{font-size:14px}
+#activity .hub-line p{font-size:12px}

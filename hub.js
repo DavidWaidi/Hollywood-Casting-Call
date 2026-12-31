@@ -58,6 +58,7 @@ function callCard(c){
   return card;
 }
 function discover(){
+  if(castingPaused())return;
   if(!board)return;
   const term=$('findCall').value.trim().toLowerCase(),dept=$('findDept').value;
   const list=board.calls.filter(c=>openCall(c)&&(!dept||c.department===dept||c.department==='All')&&[c.title,c.company,c.role_name,c.location,c.department].join(' ').toLowerCase().includes(term));
@@ -65,6 +66,7 @@ function discover(){
   if(!list.length)$('discoverList').append(el('p',term||dept?'No openings match these filters.':'There are no open casting calls right now. New roles will appear here when the agency publishes them.','hub-panel'));
 }
 function showCall(c){
+  if(castingPaused())return;
   const box=$('callInfo'), dialog=$('callDialog');
   box.replaceChildren(el('div',c.company,'kicker'),el('h2',c.role_name),el('p',c.title+' · '+c.department),el('p',c.description),el('p',c.location+' · '+c.compensation),el('p','Deadline: '+dateLabel(c.deadline)+' (UTC)'));
   if(c.experience)box.append(el('p','Preferred experience: '+c.experience));
@@ -134,6 +136,7 @@ function drawHub(){
   if(!activity.length)line($('activity'),application.profile_verified?'Profile verified':'Application approved','Your profile is available for casting review.');
 }
 async function refreshHub(force=false){
+  if(castingPaused())return refreshViews(force);
   if(!application||accountStage(application)==='pending'){
     board=null; $('callDialog').close();return;
   }
@@ -157,4 +160,42 @@ async function refreshHub(force=false){
     $('hubAlert').replaceChildren(action('Unable to refresh casting activity. Retry →',()=>refreshHub(true)));
     if(!board)for(const key of ['matches','discoverList','myCalls','invites'])$(key).replaceChildren(action('Reload opportunities →',()=>refreshHub(true)));
   }finally{hubBusy=false;if(!hubLast)refreshHub(true)}
+}
+
+function castingPaused(){return document.body.hasAttribute('data-casting-paused')}
+let viewRequest=0, lastViewLoad=0;
+function resetViews(){
+  viewRequest++;
+  lastViewLoad=0;
+  $('activity').replaceChildren();
+  $('viewCount').textContent='–';
+}
+async function refreshViews(force=true,offset=0){
+  if(!application||accountStage(application)==='pending')return;
+  if(!force&&Date.now()-lastViewLoad<12000)return;
+  const request=++viewRequest, verified=application.profile_verified===true;
+  const area=$('activity');
+  try{
+    const {data,error}=await supabaseClient.rpc('hgc_recent_profile_views',{page_offset:offset});
+    if(request!==viewRequest)return;
+    if(error||!data||!Array.isArray(data.views))throw Error();
+    lastViewLoad=Date.now();
+    $('viewCount').textContent=data.count;
+    if(!offset)area.replaceChildren();
+    area.querySelector('.more-views')?.remove();
+    for(const visit of data.views){
+      const named=verified && visit.name;
+      const line=el('div',null,'hub-line');
+      line.append(el('strong',named?visit.name+' viewed your profile':'Someone viewed your profile'),
+        el('p',new Date(visit.at).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})));
+      area.append(line);
+    }
+    if(!data.count)area.append(el('p','No profile views in the last 30 days.'));
+    const next=offset+data.views.length;
+    if(next<data.count)area.append(action('Show more views',()=>refreshViews(true,next),'quiet more-views'));
+    if(next>10)lastViewLoad=Date.now()+45000;
+    $('hubAlert').replaceChildren();
+  }catch{
+    if(request===viewRequest)$('hubAlert').replaceChildren(action('Couldn’t refresh profile views. Retry →',()=>refreshViews()));
+  }
 }

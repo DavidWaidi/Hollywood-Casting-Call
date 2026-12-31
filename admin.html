@@ -618,6 +618,13 @@ flex-direction:column;gap:5px;min-width:0;
   <div class="page-heading"><div><div class="eyebrow">SYSTEM CONFIGURATION</div><h1 class="page-title">Admin Settings</h1><p class="subtitle">Dashboard preferences and system information.</p></div></div>
   <div class="panel">
     <h3 style="margin-bottom:20px">Platform Configuration</h3>
+    <form id="reviewerForm" style="margin-bottom:22px">
+      <div class="field"><label for="reviewerName">Public reviewer name</label>
+      <input id="reviewerName" maxlength="70" placeholder="Agency reviewer label" pattern="[^@]*" disabled></div>
+      <p class="subtitle">Verified applicants see this name on your recorded profile views, including past visits. Leave blank for a numbered agency label.</p>
+      <button class="secondary" type="submit" disabled>Save reviewer name</button>
+      <p id="reviewerNote" role="status" class="subtitle"></p>
+    </form>
     <div class="field" style="margin-bottom:15px"><label>Platform Name</label><input value="Hollywood Global Casting" readonly></div>
     <div class="field" style="margin-bottom:15px"><label>Platform Year</label><input value="2026" readonly></div>
     <div class="field" style="margin-bottom:15px"><label>Backend Connection</label><input id="backendConnection" value="Checking Supabase connection…" readonly></div>
@@ -771,7 +778,22 @@ async function createAudition(){const email=$("audEmail").value.trim(),date=$("a
 async function addProduction(){const title=$("prodTitle").value.trim();if(!title){alert("Enter a production title.");return;}const user=(await supabaseClient.auth.getUser()).data.user;const row={title,company:$("prodCompany").value||null,genre:$("prodGenre").value,application_deadline:$("prodDeadline").value||null,description:$("prodDescription").value.trim(),created_by:user.id};const {error}=await supabaseClient.from("productions").insert(row);if(error){alert("Could not add production: "+error.message);return;}$("prodTitle").value=$("prodDeadline").value=$("prodDescription").value="";await refreshAll(false);alert("Production listing saved to Supabase.");}
 async function refreshAll(showAlert=true){try{await loadApplications();render();await Promise.all([loadPriority(),loadAuditions(),loadProductions(),loadCompanies(),loadFee()]);render();renderAuditions();renderProductions();renderCompanies();$("backendConnection").value="Connected — Supabase";iconRefresh();if(showAlert)alert("Live dashboard data refreshed.");}catch(error){console.error("Admin dashboard data load failed:",error);$("backendConnection").value="Connection/query error";const n=$("dashboardNotice");if(n)n.innerHTML='<i data-lucide="alert-triangle"></i><div><strong>DATABASE ERROR</strong><br>'+safe(error.message)+"</div>";iconRefresh();}}
 async function initDashboard(){try{await refreshAll(false);}catch(e){console.error(e);}}
-adminReady.then(()=>{if(window.hgcAdminAuthClient){supabaseClient=window.hgcAdminAuthClient;initDashboard();}});
+async function reviewerSettings(){
+ const form=$("reviewerForm"),field=$("reviewerName"),submit=form.querySelector("button"),note=$("reviewerNote");
+ async function sync(save){
+   field.disabled=submit.disabled=true;
+   try{
+     const {data,error}=await supabaseClient.rpc("hgc_reviewer_name",{new_name:save?field.value.trim():null});
+     if(error)throw error;
+     field.value=data||"";
+     note.textContent=save?"Reviewer name saved.":"";
+   }catch{note.textContent="Could not sync your name. Please try again."}
+   finally{field.disabled=submit.disabled=false}
+ }
+ form.onsubmit=e=>{e.preventDefault();sync(true)};
+ await sync(false);
+}
+adminReady.then(()=>{if(window.hgcAdminAuthClient){supabaseClient=window.hgcAdminAuthClient;initDashboard();reviewerSettings();}});
 </script>
 <script src="admin-board.js"></script>
 </body>
