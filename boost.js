@@ -1,6 +1,7 @@
 (() => {
   const byId = id => document.getElementById(id);
   const gate = byId('gate');
+  const spinner = gate.firstElementChild;
   const campaign = byId('campaign');
   const plans = [...document.querySelectorAll('input[name="duration"]')];
   const selected = () => plans.find(plan => plan.checked);
@@ -28,7 +29,7 @@
     const id = ++request;
     campaign.hidden = true;
     gate.hidden = false;
-    gate.textContent = 'Checking your profile…';
+    gate.replaceChildren(spinner);
     try {
       const {data: {session}, error} = await client.auth.getSession();
       if (id !== request) return;
