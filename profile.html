@@ -157,11 +157,11 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
     <div id="accountMessage"></div>
 
 
-<section class="screen" id="screen-home"><h1 class="pageTitle">My profile</h1><section class="identity"><div class="cover"></div>
+<section class="screen" id="screen-home"><h1 class="pageTitle">Home</h1><section class="identity"><div class="cover"></div>
  <div class="avatar" id="homeAvatar"></div>
  <h2><span id="homeName"></span><svg role="img" aria-label="Verified account" width="19" height="19" viewBox="0 0 24 24"><title>Verified account</title><path fill="#1674f5" d="M12 0l3 2.2 3.7-.1 1.1 3.6 3 2.2-1 3.8 1.2 3.6-3.1 2.4-1 3.6-3.9-.1-3 2.5-3-2.5-3.9.1-1-3.6L1 15.3l1.2-3.6-1-3.8 3-2.2 1.1-3.6 3.7.1Z"/><path d="m7 12 3.3 3.2 6.6-7" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg></h2><p id="homeEmail"></p>
  <div class="tags"><span id="homeDepartment"></span><span id="homeVerification"></span></div>
- <p class="bio"></p><div class="tools"><button onclick="openEdit()"><i data-lucide="camera"></i>Edit profile</button>
+ <p class="bio"></p><div class="tools"><button onclick="openEdit()"><i data-lucide="camera"></i>Edit photo and bio</button>
  <button data-member onclick="views()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 3 7 3 8H3c0-1 3-2 3-8M9 20q3 4 6 0"/></svg>Notifications</button></div></section>
 <a class="boost" href="boost.html">
   <span class="boost-label">Client Boost</span>
@@ -171,44 +171,80 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
 </a>
 <aside class="verify"><span aria-hidden="true">✓</span><div><h2>Verify your account</h2><p>Help film studios and casting teams confirm it’s really you. Once your identity is verified, a blue badge will appear beside your name.</p><details><summary>How verification works</summary><p>Account verification is separate from confirming your email. Our team manages verification. Your badge will appear automatically once your identity is confirmed.</p></details></div></aside>
 <section id="views" tabindex="-1"><div class="feedhead"><h2>Notifications</h2></div><div class="viewer" id="activity">No profile views yet.</div></section></section>
-<section class="screen" id="screen-profile"><h1 class="pageTitle">My profile</h1><section class="identity"><div class="cover"></div>
- <div class="avatar" id="profileAvatar"></div>
- <h2><span id="profilePageName"></span><svg role="img" aria-label="Verified account" width="19" height="19" viewBox="0 0 24 24"><title>Verified account</title><path fill="#1674f5" d="M12 0l3 2.2 3.7-.1 1.1 3.6 3 2.2-1 3.8 1.2 3.6-3.1 2.4-1 3.6-3.9-.1-3 2.5-3-2.5-3.9.1-1-3.6L1 15.3l1.2-3.6-1-3.8 3-2.2 1.1-3.6 3.7.1Z"/><path d="m7 12 3.3 3.2 6.6-7" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg></h2><p id="profilePageEmail"></p>
- 
- <p class="bio"></p><div class="tools"><button onclick="openEdit()"><i data-lucide="camera"></i>Edit profile</button>
- <button data-member onclick="views()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 3 7 3 8H3c0-1 3-2 3-8M9 20q3 4 6 0"/></svg>Notifications</button></div></section>
-<a class="boost" href="boost.html">
-  <span class="boost-label">Client Boost</span>
-  <strong>Reach more film studios</strong>
-  <span class="boost-copy">Promote your verified profile across our agency’s marketing channels. Plans start at $500 for 30 days.</span>
-  <span class="boost-link">View boost plans <span aria-hidden="true">→</span></span>
-</a>
-<aside class="verify"><span aria-hidden="true">✓</span><div><h2>Verify your account</h2><p>Help film studios and casting teams confirm it’s really you. Once your identity is verified, a blue badge will appear beside your name.</p><details><summary>How verification works</summary><p>Account verification is separate from confirming your email. Our team manages verification. Your badge will appear automatically once your identity is confirmed.</p></details></div></aside>
-      <section class="panel">
-        <div class="panel-head"><h3>Personal Information</h3><span>SUBMITTED DETAILS</span></div>
-        <div class="detail-row"><small>Full name</small><strong id="detailName">—</strong></div>
-        <div class="detail-row"><small>Email address</small><strong id="detailEmail">—</strong></div>
-        <div class="detail-row"><small>Email verification</small><strong id="detailVerification">—</strong></div>
-        <div class="detail-row"><small>Phone number</small><strong id="detailPhone">—</strong></div>
-        <div class="detail-row"><small>Location</small><strong id="detailLocation">—</strong></div>
-        <div class="detail-row"><small>Date of birth</small><strong id="detailDob">—</strong></div>
-        <div class="detail-row"><small>Gender</small><strong id="detailGender">—</strong></div>
-        <div class="detail-row"><small>Company</small><strong id="detailCompany">—</strong></div>
-        <div class="detail-row"><small>Production</small><strong id="detailProduction">—</strong></div>
-        <div class="detail-row"><small>Department</small><strong id="detailDepartment">—</strong></div>
-        <div class="detail-row"><small>Position</small><strong id="detailJob">—</strong></div>
-        <div class="detail-row"><small>Experience</small><strong id="detailExperience">—</strong></div>
-        <div class="detail-row"><small>Travel availability</small><strong id="detailTravel">—</strong></div>
-        <div class="detail-row"><small>Portfolio link</small><strong id="detailPortfolio">—</strong></div>
-      </section>
-
-      <section class="panel" style="margin-top:17px">
-        <div class="panel-head"><h3>Profile Completion</h3><span>YOUR PROFILE</span></div>
-        <p style="font-size:11px;color:var(--muted);line-height:1.8">Your completion percentage is calculated from the information and documents submitted with your application.</p>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-        <div class="progress-meta"><span>Completion</span><strong id="progressText" style="color:var(--gold)">0%</strong></div>
-      </section>
-    </section>
+<section class="screen" id="screen-profile">
+  <form class="panel" id="detailsForm">
+    <h1>My profile</h1>
+    <fieldset id="detailsFields" disabled>
+      <legend>Personal information</legend>
+      <div class="info-grid">
+        <label class="wide">Sign-in email<input id="detailEmail" type="email" readonly></label>
+        <label>First name<input name="first_name" type="text" maxlength="160" required></label>
+        <label>Last name<input name="last_name" type="text" maxlength="160" required></label>
+        <label>Phone number<input name="phone" type="tel" maxlength="160" required></label>
+        <label>City<input name="city" type="text" maxlength="160" required></label>
+        <label>Country<input name="country" type="text" maxlength="160" required></label>
+        <label>Date of birth<input name="date_of_birth" type="date" maxlength="160" required></label>
+        <label>Gender<select name="gender">
+<option value="">Prefer not to say</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select></label>
+      </div>
+      <h2>Professional information</h2>
+      <div class="info-grid">
+        <label>Company<input name="company" type="text" maxlength="160"></label>
+        <label>Preferred production<select name="production" required>
+<option value="">Choose production category</option>
+<option>Action & Adventure</option>
+<option>Drama & Romance</option>
+<option>Thriller & Crime</option>
+<option>Horror</option>
+<option>Science Fiction & Fantasy</option>
+<option>Comedy</option>
+<option>Other Production</option>
+</select></label>
+        <label>Department<select name="department" required>
+<option value="">Select department</option>
+<option value="Acting">Acting & Performance</option>
+<option value="Action">Action & Stunts</option>
+<option value="Writing">Scriptwriting & Screenwriting</option>
+<option value="Makeup">Makeup & Hair</option>
+<option value="Direction">Directing</option>
+<option value="Production">Film Production</option>
+<option value="Camera">Camera & Cinematography</option>
+<option value="Costume">Costume & Styling</option>
+<option value="Sound">Sound & Music</option>
+<option value="Editing">Editing & Visual Effects</option>
+<option value="Other">Other Film Profession</option>
+</select></label>
+        <label>Position<input name="job_title" type="text" maxlength="160" required></label>
+        <label>Experience<select name="experience" required>
+<option value="">Select experience</option>
+<option>No professional experience</option>
+<option>Less than 1 year</option>
+<option>1–3 years</option>
+<option>4–6 years</option>
+<option>7–10 years</option>
+<option>More than 10 years</option>
+</select></label>
+        <label>Travel availability<select name="travel"><option value="">Not specified</option>
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+<option value="Depends on production">Depends on production</option>
+</select></label>
+        <label class="wide">Portfolio link<input name="portfolio_url" type="url" maxlength="2048"></label>
+      </div>
+    </fieldset>
+    <p id="detailsNote"></p>
+    <div class="info-actions">
+      <button id="editDetails" type="button">Edit details</button>
+      <button id="cancelDetails" type="button" hidden>Cancel</button>
+      <button id="saveDetails" type="submit" hidden>Save changes</button>
+    </div>
+    <p role="status" id="detailsResult"></p>
+  </form>
+</section>
 
     <section class="screen" id="screen-application">
       <div class="page-intro">
@@ -294,16 +330,11 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
 
 <div class="modal" id="editModal">
   <div class="modal-box">
-    <div class="modal-head"><h3>Edit profile</h3><button class="close" onclick="closeEdit()" aria-label="Close">×</button></div>
+    <div class="modal-head"><h3>Edit photo and bio</h3><button class="close" onclick="closeEdit()" aria-label="Close">×</button></div>
     <div class="field"><label>PROFILE PHOTO</label><input type="file" id="photoInput" accept="image/*"></div>
-    <div class="field"><label>FULL NAME</label><input id="editName" disabled></div>
-    <div class="field"><label>EMAIL ADDRESS</label><input id="editEmail" disabled></div>
-    <div class="field"><label>PHONE NUMBER</label><input id="editPhone" disabled></div>
-    <div class="field"><label>LOCATION</label><input id="editLocation" disabled></div>
-    <div class="field"><label>DEPARTMENT</label><input id="editDepartment" disabled></div>
     <div class="field"><label for="editBio">ABOUT ME</label><textarea id="editBio" maxlength="500" rows="4" placeholder="Tell casting teams about your work"></textarea></div>
     <button class="save-btn" onclick="saveProfile()">Save changes</button>
-    <p class="modal-note">Your submitted application details are read-only. To request a correction to your application, please contact the casting administration team. Your photo and bio changes are saved on this device only.</p>
+    <p class="modal-note">Your photo and bio changes are saved on this device only.</p>
   </div>
 </div>
 
@@ -472,15 +503,21 @@ function renderMaterials(row){
   $("materials").hidden = !Object.values(items).some(value => value?.trim());
 }
 
-function renderProfile(){
+function renderProfile(keepScreen=false){
   const row = application;
   if(!row) return;
+
+  profile.name = [row.first_name,row.last_name].filter(Boolean).join(" ") || "Applicant";
+  profile.email = currentUser.email || row.email || "";
+  profile.phone = row.phone || "";
+  profile.location = [row.city,row.country].filter(Boolean).join(", ");
+  profile.department = row.department || "";
 
   $("activity").textContent=row.last_admin_view_at?"A casting administrator viewed your profile on "+new Date(row.last_admin_view_at).toLocaleString()+".":"No profile views yet.";
   const stage=accountStage(row,currentUser);
   document.body.dataset.stage=stage;
   document.body.classList.toggle("rejected",row.status==="rejected");
-  showScreen(stage==="pending"?"application":"home");
+  if(!keepScreen) showScreen(stage==="pending"?"application":"home");
   let bio=row.bio || "";
   try{bio=localStorage.getItem("hgcBio_"+currentUser.id) ?? bio}catch{}
   document.querySelectorAll(".bio").forEach(el=>el.textContent=bio);
@@ -492,25 +529,7 @@ function renderProfile(){
   $("homeEmail").textContent = email;
   $("homeDepartment").textContent = department;
 
-  $("profilePageName").textContent = name;
-  $("profilePageEmail").textContent = email;
-
-  $("detailName").textContent = name;
-  $("detailEmail").textContent = email;
-  $("detailVerification").textContent = currentUser.email_confirmed_at ? "Verified" : "Not verified";
-  $("detailPhone").textContent = displayValue(row.phone);
-
-  const location = [row.city,row.country].filter(Boolean).join(", ");
-  $("detailLocation").textContent = displayValue(location);
-  $("detailDob").textContent = displayValue(row.date_of_birth);
-  $("detailGender").textContent = displayValue(row.gender);
-  $("detailCompany").textContent = displayValue(row.company);
-  $("detailProduction").textContent = displayValue(row.production);
-  $("detailDepartment").textContent = displayValue(row.department);
-  $("detailJob").textContent = displayValue(row.job_title);
-  $("detailExperience").textContent = displayValue(row.experience);
-  $("detailTravel").textContent = displayValue(row.travel);
-  $("detailPortfolio").textContent = row.portfolio_url ? "Provided" : "Not provided";
+  fillDetails(row);
 
   $("applicationName").textContent = name;
   $("applicationDepartment").textContent = department;
@@ -535,24 +554,16 @@ function renderProfile(){
 
   const verified = !!currentUser.email_confirmed_at || !!row.email_verified;
   $("homeVerification").textContent = verified ? "EMAIL VERIFIED" : "EMAIL NOT VERIFIED";
-  $("detailVerification").textContent = verified ? "Verified" : "Not verified";
 
   const percent = calculateCompletion(row);
-  $("progressText").textContent = percent+"%";
-  $("progressFill").style.width = percent+"%";
   $("applicationProgressText").textContent = percent+"%";
   $("applicationProgress").style.width = percent+"%";
 
   renderMaterials(row);
 
-  $("editName").value = name;
-  $("editEmail").value = email;
-  $("editPhone").value = profile.phone;
-  $("editLocation").value = profile.location;
-  $("editDepartment").value = department;
 
   updateAvatar("homeAvatar");
-  updateAvatar("profileAvatar"); updateAvatar("menuAvatar");
+  updateAvatar("menuAvatar");
 }
 
 let photoUntil=0, photoPath="";
@@ -565,7 +576,7 @@ async function loadPhoto(row){
  if(error||!data||application!==row)return;
  photoPath=row.headshot_path;photoUntil=Date.now()+3000000;
  profile.photo=data.signedUrl;
- ["homeAvatar","profileAvatar","menuAvatar"].forEach(updateAvatar);
+ ["homeAvatar","menuAvatar"].forEach(updateAvatar);
  }catch{
   console.warn("Profile photo unavailable. Keeping the current avatar.");
  }
@@ -606,12 +617,6 @@ async function loadApplicant(){
 
     application = data;
 
-    profile.name = [data.first_name,data.last_name].filter(Boolean).join(" ") || "Applicant";
-    profile.email = currentUser.email || data.email || "";
-    profile.phone = data.phone || "";
-    profile.location = [data.city,data.country].filter(Boolean).join(", ");
-    profile.department = data.department || "";
-
     try{
       profile.photo = localStorage.getItem("hgcApplicantPhoto_"+currentUser.id) || "";
     }catch(e){}
@@ -627,6 +632,69 @@ async function loadApplicant(){
     $("loader").classList.add("hide");
   }
 }
+
+const detailsForm = $("detailsForm");
+const inputs = Array.from(detailsForm.querySelectorAll("[name]"));
+let originalDetails = {};
+let savingDetails = false;
+function editingDetails(editing) {
+  $("detailsFields").disabled = !editing;
+  $("editDetails").hidden = editing;
+  $("cancelDetails").hidden = $("saveDetails").hidden = !editing;
+  $("detailsResult").textContent = "";
+}
+function fillDetails(row) {
+  editingDetails(false);
+  $("detailEmail").value = currentUser.email || row.email || "";
+  for (const field of inputs) {
+    const value = row[field.name] ?? "";
+    if (field.tagName === "SELECT" && !Array.from(field.options).some(o => o.value === value)) {
+      field.add(new Option(value || "Not specified", value));
+    }
+    field.value = value;
+    originalDetails[field.name] = field.value;
+    field.readOnly = row.profile_verified === true && ["first_name","last_name","date_of_birth"].includes(field.name);
+  }
+  $("detailsNote").textContent = row.profile_verified
+    ? "Your sign-in email, verified name and date of birth are protected. Contact support for corrections."
+    : "Your sign-in email is managed separately.";
+}
+$("editDetails").onclick = () => {
+  editingDetails(true);
+  inputs.find(field => !field.readOnly)?.focus();
+};
+$("cancelDetails").onclick = () => fillDetails(application);
+detailsForm.onsubmit = async event => {
+  event.preventDefault();
+  if (savingDetails || $("detailsFields").disabled) return;
+  const changes = {};
+  for (const field of inputs) {
+    const value = field.value.trim();
+    if (!field.readOnly && value !== originalDetails[field.name]) changes[field.name] = value;
+  }
+  if (!Object.keys(changes).length) return fillDetails(application);
+  if (changes.portfolio_url && !/^https?:\/\//i.test(changes.portfolio_url)) {
+    $("detailsResult").textContent = "Use an http or https portfolio link.";
+    return;
+  }
+  savingDetails = true;
+  $("detailsFields").disabled = $("cancelDetails").disabled = $("saveDetails").disabled = true;
+  $("detailsResult").textContent = "Saving…";
+  try {
+    const {data, error} = await supabaseClient.rpc("hgc_edit_own_details", {changes});
+    if (error || !data) throw error;
+    if (data.user_id !== currentUser.id) return location.reload();
+    application = data;
+    renderProfile(accountStage(data) !== "pending");
+    $("detailsResult").textContent = "Changes saved.";
+  } catch {
+    if ($("editDetails").hidden) $("detailsFields").disabled = false;
+    $("detailsResult").textContent = "Couldn't save changes. Check your details and try again.";
+  } finally {
+    savingDetails = false;
+    $("cancelDetails").disabled = $("saveDetails").disabled = false;
+  }
+};
 
 /* EDIT PROFILE PHOTO */
 function openEdit(){
@@ -676,7 +744,7 @@ function saveProfile(){
       profile.photo = event.target.result;
       localStorage.setItem("hgcApplicantPhoto_"+currentUser.id,profile.photo);
       updateAvatar("homeAvatar");
-      updateAvatar("profileAvatar"); updateAvatar("menuAvatar");
+      updateAvatar("menuAvatar");
       closeEdit();
       $("photoInput").value = "";
       alert("Your profile photo has been updated on this device.");
@@ -724,11 +792,12 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
 
 let refreshing=false;
 async function syncStage(){
- if(refreshing||document.hidden||!application)return;
+ if(refreshing||savingDetails||document.hidden||!application)return;
  refreshing=true;
  try{
  const {data,error}=await supabaseClient.from("casting_applications").select("*").eq("user_id",currentUser.id).maybeSingle();
  if(error)throw error;
+ if(savingDetails)return;
  if(!data)return location.reload();
  const changed=accountStage(data)!==accountStage(application)||data.status!==application.status;
  application=data;
