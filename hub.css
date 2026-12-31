@@ -1,0 +1,83 @@
+#portfolio[hidden],#detailsForm[hidden]{display:none}
+.hub,.hub-panel{color:#151c29;overflow-wrap:anywhere}
+.hub h1{font:700 clamp(26px,3vw,36px)/1.1 'DM Sans',sans-serif;letter-spacing:-.05em;margin:5px 0 0}
+.hub h2{font:700 20px/1.25 'DM Sans',sans-serif;letter-spacing:-.035em}
+.hub .kicker{font-size:11px;letter-spacing:.12em;color:#466080;font-weight:700;text-transform:uppercase}
+.hub-head,.hub-columns,.searchbar,.counts{display:flex;align-items:center;gap:14px}
+.hub-head{justify-content:space-between;margin-bottom:15px}
+.hub button,.hub-panel button{cursor:pointer;border:0;font:inherit}
+.hub .quiet,.hub-panel .quiet{background:none;color:#1855b8;font-size:13px;font-weight:700;padding:7px 0;text-align:left}
+.hub-head .quiet{flex:none}
+.hub .quiet:hover,.hub-panel .quiet:hover{text-decoration:underline}
+.counts{margin:20px 0 26px}
+.counts button,.hub-panel,.call-card,.searchbar>*{background:#fff;border:1px solid #e1e6ef;border-radius:16px;box-shadow:var(--shadow)}
+.counts button{padding:18px;flex:1;text-align:left;min-width:0;color:inherit}
+.counts svg{float:right;width:20px;color:#3467cb}
+.counts button:nth-child(2) svg{color:#987036}
+.counts button:last-child svg{color:#178171}
+.counts strong,.counts span,.counts small{display:block}
+.counts strong{font-size:30px;line-height:1.1;letter-spacing:-.05em}
+.counts span{font-weight:700;font-size:14px;margin:8px 0 2px}
+.counts small,.hub p,.hub-panel p{font-size:13px;color:#59667a;line-height:1.55}
+.hub .cinema{padding:clamp(22px,4vw,36px);border-radius:18px;background:linear-gradient(90deg,#101621 5%,#151b27ed 29%,#10162180 57%,transparent 92%),url(camera.webp) center 43%/cover;color:white}
+.cinema .kicker{color:#e3bd8d}
+.cinema h3{font:700 clamp(28px,4vw,39px)/1.1 'DM Sans',sans-serif;letter-spacing:-.05em;margin:10px 0}
+.cinema p{max-width:36ch;color:#e4e9f1;font-size:14px}
+.hub .primary{padding:12px 17px;border-radius:8px;background:#165bc5;color:white;font-size:14px;font-weight:700;margin-top:16px}
+.cinema .primary{background:white;color:#141b28}
+.hub-columns{display:grid;grid-template-columns:1.12fr 1fr;align-items:stretch;margin:18px 0}
+.hub-panel{padding:22px}
+.hub-panel h2{margin-bottom:12px}
+#tips button{display:block}
+#views{scroll-margin-top:92px}
+.hub-line{padding:12px 0;border-top:1px solid #e8ecf2;font-size:14px}
+.hub-line:last-child{padding-bottom:0}
+.hub-line p,#callInfo p{margin-top:6px;white-space:pre-line}
+#screen-tracking .hub-panel{margin-top:18px}
+#portfolioFacts{display:grid;grid-template-columns:40% 1fr;font-size:14px}
+#portfolioFacts>*{padding:12px 0;border-top:1px solid #edf0f4}
+#portfolioFacts dt{color:#657186}
+#portfolioFacts dd{text-align:right}
+#portfolioFacts a{color:#165bc5}
+.searchbar{margin:22px 0}
+.searchbar>*{padding:13px;border-radius:9px;min-width:0;font:inherit;font-size:14px}
+.searchbar input{flex:1}
+.searchbar select{max-width:45%}
+.call-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.call-grid>p{grid-column:1/-1}
+.call-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}
+.hub .call-card{border:1px solid #e1e6ef;display:flex;flex-direction:column;align-items:start;text-align:left;overflow:hidden;gap:5px;color:inherit;padding-bottom:18px;scroll-snap-align:start}
+.call-strip .call-card{flex:0 0 min(86%,320px)}
+.call-card img{width:100%;height:146px;object-fit:cover;margin-bottom:10px}
+.call-card>*:not(img){padding:0 18px;max-width:100%}
+.call-card small{font-weight:700;font-size:12px;color:#2359ac}
+.call-card strong{font-size:19px;letter-spacing:-.035em}
+.call-card span{font-size:13px;color:#536176}
+.call-card small:last-child{margin-top:auto;padding-top:10px}
+.call-card:hover,.counts button:hover{border-color:#93abd4}
+#callDialog{margin:auto;width:min(460px,92vw);border:0;border-radius:18px;padding:32px;max-height:85dvh}
+#callDialog::backdrop{background:#0c142899}
+#callDialog .dismiss{position:absolute;right:12px;top:10px;border-radius:50%;width:32px;height:32px;font-size:22px}
+#callInfo h2{font-size:26px;margin:12px 0}
+#callInfo .kicker{padding-right:20px}
+#callInfo p{font-size:15px;margin-bottom:12px}
+#callInfo button:disabled{opacity:.55}
+body .mobile-nav{max-width:480px;padding-inline:3px}
+body .mobile-nav button{min-width:0;flex:1}
+body .mobile-nav button[data-screen=tracking]{flex:1.38}
+@media(max-width:640px){
+ .counts{gap:7px;margin:16px 0 22px}
+ .counts button{padding:13px 9px;border-radius:12px}
+ .counts strong{font-size:24px}
+ .counts svg{width:15px}
+ .counts small,.hub-head:first-child .quiet{display:none}
+ .counts span{font-size:clamp(10px,3.05vw,13px);letter-spacing:-.035em}
+ .hub-columns,.call-grid{grid-template-columns:minmax(0,1fr)}
+ .hub-panel{padding:18px}
+ .hub .cinema{background-position:58% center;background-image:linear-gradient(90deg,#101621fa,#101621b0 54%,#10162124),url(camera.webp)}
+ .cinema p{max-width:23ch}
+ .searchbar{display:grid;grid-template-columns:1fr;gap:10px}
+ .searchbar select{max-width:100%}
+ body .mobile-nav button{font-size:clamp(8px,2.5vw,11px)}
+ .layout{margin-bottom:110px}
+}

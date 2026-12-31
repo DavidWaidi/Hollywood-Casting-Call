@@ -382,7 +382,16 @@ flex-direction:column;gap:5px;min-width:0;
 .approval input:disabled{opacity:.42;cursor:default}.approval p{font-size:12px}#reviewResult{color:#99caff}
 </style>
 <link rel="stylesheet" href="spinner.css">
-</head>
+<style>
+#castingBoard .panel{min-width:0;overflow-wrap:anywhere}
+#castingBoard .field{min-width:0}
+#castingBoard :is(input,select,textarea){max-width:100%;width:100%}
+#boardRows article{border-top:1px solid var(--line);padding:20px 0;margin-top:16px;font-size:14px}
+#boardRows .row{align-items:center}
+#boardRows .row>*{width:auto;max-width:100%}
+#boardRows .row input{flex:1;min-width:140px}
+#boardRows p{font-size:12px;color:#bbb;margin:8px 0}
+</style></head>
 
 <body class="auth-pending">
 <div id="adminAuthGate" role="status"><div class="auth-gate-inner"><div class="site-spinner" role="img" aria-label="Verifying administrator access"></div><strong hidden></strong><span></span></div></div>
@@ -399,6 +408,7 @@ flex-direction:column;gap:5px;min-width:0;
 <aside id="sidebar">
   <div class="menu-title">WORKSPACE</div>
   <button class="menu active" onclick="showPage('dashboard',this)"><i data-lucide="layout-dashboard"></i> Dashboard</button>
+  <button class="menu" onclick="showPage('castingBoard',this)"><i data-lucide="clapperboard"></i> Casting Board</button>
   <button class="menu" onclick="showPage('applications',this)"><i data-lucide="clipboard-list"></i> Applications</button>
   <button class="menu" onclick="showPage('profiles',this)"><i data-lucide="users"></i> Applicant Profiles</button>
   <button class="menu" onclick="showPage('priority',this)"><i data-lucide="badge-dollar-sign"></i> Priority Review</button>
@@ -456,6 +466,55 @@ flex-direction:column;gap:5px;min-width:0;
 </section>
 
 <!-- APPLICATIONS -->
+<section class="page" id="castingBoard">
+ <div class="page-heading"><div><div class="eyebrow">TALENT DASHBOARD</div><h1 class="page-title">Casting Board</h1>
+ <p class="subtitle">Published roles appear in Discover for approved applicants. Only matching departments can apply.</p></div></div>
+ <form class="panel" id="publishCall"><div class="form-grid">
+<div class="field"><label for="call-title">Production title</label><input required maxlength="160" id="call-title" name="title"></div>
+<div class="field"><label for="call-company">Company</label><input required maxlength="160" id="call-company" name="company"></div>
+<div class="field"><label for="call-role_name">Role</label><input required maxlength="160" id="call-role_name" name="role_name"></div>
+<div class="field"><label for="call-location">Location or remote</label><input required maxlength="160" id="call-location" name="location"></div>
+<div class="field"><label for="call-compensation">Compensation</label><input required maxlength="160" id="call-compensation" name="compensation"></div>
+<div class="field"><label for="call-deadline">Apply by (UTC)</label><input type="date" required id="call-deadline" name="deadline"></div>
+<div class="field"><label for="call-department">Eligible department</label><select id="call-department" name="department"><option value="All">All</option>
+<option value="Acting">Acting & Performance</option>
+<option value="Action">Action & Stunts</option>
+<option value="Writing">Scriptwriting & Screenwriting</option>
+<option value="Makeup">Makeup & Hair</option>
+<option value="Direction">Directing</option>
+<option value="Production">Film Production</option>
+<option value="Camera">Camera & Cinematography</option>
+<option value="Costume">Costume & Styling</option>
+<option value="Sound">Sound & Music</option>
+<option value="Editing">Editing & Visual Effects</option>
+<option value="Other">Other Film Profession</option>
+</select></div>
+<div class="field"><label for="call-experience">Preferred experience</label><select id="call-experience" name="experience"><option value="">All</option>
+<option>No professional experience</option>
+<option>Less than 1 year</option>
+<option>1–3 years</option>
+<option>4–6 years</option>
+<option>7–10 years</option>
+<option>More than 10 years</option>
+</select></div>
+<div class="field"><label for="call-production">Production category</label><select id="call-production" name="production"><option value="">All</option>
+<option>Action & Adventure</option>
+<option>Drama & Romance</option>
+<option>Thriller & Crime</option>
+<option>Horror</option>
+<option>Science Fiction & Fantasy</option>
+<option>Comedy</option>
+<option>Other Production</option>
+</select></div>
+<div class="field"><label for="call-artwork">Artwork (optional)</label><input type="file" accept="image/jpeg,image/png,image/webp" id="call-artwork" name="artwork"></div>
+<div class="field full"><label for="call-description">Role description and requirements</label><textarea required maxlength="4000" id="call-description" name="description"></textarea></div>
+</div>
+ <div class="row"><label style="font-size:13px"><input name="featured" type="checkbox" style="width:auto"> Feature this role</label></div>
+ <div class="row"><button class="primary">Publish role</button><button class="secondary" type="button" id="reloadBoard">Refresh board</button></div>
+ <p id="boardNote" class="subtitle" role="status"></p>
+ </form>
+ <div class="panel"><h3>Roles and submissions</h3><div id="boardRows"></div></div>
+</section>
 <section class="page" id="applications">
   <div class="page-heading"><div><div class="eyebrow">CANDIDATE MANAGEMENT</div><h1 class="page-title">Applications</h1><p class="subtitle">Review, filter and manage applicant submissions.</p></div></div>
   <div class="panel">
@@ -620,7 +679,7 @@ let selected=null, selectedType="application", feeCurrency="USD";
 const $ = id => document.getElementById(id);
 function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function iconRefresh(){if(window.lucide)lucide.createIcons();}
-function showPage(id,button){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll(".menu").forEach(m=>m.classList.remove("active"));if(button)button.classList.add("active");else{const m=[...document.querySelectorAll(".menu")].find(x=>x.getAttribute("onclick")?.includes("'"+id+"'"));m?.classList.add("active");}$("sidebar")?.classList.remove("show");window.scrollTo({top:0,behavior:"smooth"});}
+function showPage(id,button){if(id==="castingBoard")loadBoard();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll(".menu").forEach(m=>m.classList.remove("active"));if(button)button.classList.add("active");else{const m=[...document.querySelectorAll(".menu")].find(x=>x.getAttribute("onclick")?.includes("'"+id+"'"));m?.classList.add("active");}$("sidebar")?.classList.remove("show");window.scrollTo({top:0,behavior:"smooth"});}
 function mobilePage(id,button){showPage(id);document.querySelectorAll(".mobile-bottom button").forEach(b=>b.classList.remove("active"));button.classList.add("active");}
 function toggleMenu(){$("sidebar")?.classList.toggle("show");}
 function statusText(s){const v=String(s||"Pending").replace(/[_-]/g," ").trim();return v.replace(/\b\w/g,c=>c.toUpperCase());}
@@ -667,6 +726,7 @@ function viewApplicant(id){selected=applications.find(a=>String(a.id)===String(i
    });
  }
  if(statusText(record.status)==="Approved"){
+ if(record.status==="approved")supabaseClient.from("hgc_profile_views").insert({applicant_id:record.id}).then(({error})=>{if(error)console.warn(error.message)});
  supabaseClient.from("casting_applications").update({last_admin_view_at:new Date().toISOString()}).eq("id",record.id).then(({error})=>{if(error)console.warn(error.message)});
  }
 }
@@ -713,5 +773,6 @@ async function refreshAll(showAlert=true){try{await loadApplications();render();
 async function initDashboard(){try{await refreshAll(false);}catch(e){console.error(e);}}
 adminReady.then(()=>{if(window.hgcAdminAuthClient){supabaseClient=window.hgcAdminAuthClient;initDashboard();}});
 </script>
+<script src="admin-board.js"></script>
 </body>
 </html>

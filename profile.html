@@ -120,6 +120,7 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
 
 </style><link rel="stylesheet" href="profile.css">
 <link rel="stylesheet" href="spinner.css">
+<link rel="stylesheet" href="hub.css">
 </head>
 
 <body data-stage="loading">
@@ -143,10 +144,13 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
 <div class="layout">
   <aside class="sidebar">
     <div class="side-heading">WORKSPACE</div>
-    <button class="nav-item active" data-screen="home" onclick="showScreen('home')"><i data-lucide="layout-dashboard"></i> Home</button>
-    <button class="nav-item" data-screen="profile" data-member onclick="showScreen('profile')"><i data-lucide="user-round"></i> My Profile</button>
-    <button class="nav-item" data-screen="application" data-review onclick="showScreen('application')"><i data-lucide="clipboard-list"></i> Application</button>
-    <button class="nav-item" data-screen="boost" onclick="showScreen('boost')"><i data-lucide="zap"></i> Client Boost</button>
+    <button class="nav-item active" data-screen="home" onclick="showScreen('home')"><i data-lucide="house"></i>Home</button>
+<button class="nav-item" data-screen="discover" data-member onclick="showScreen('discover')"><i data-lucide="compass"></i>Discover</button>
+<button class="nav-item" data-screen="tracking" data-member onclick="showScreen('tracking')"><i data-lucide="clipboard-list"></i>Applications</button>
+<button class="nav-item" data-screen="application" data-review onclick="showScreen('application')"><i data-lucide="clipboard-list"></i>Application</button>
+<button class="nav-item" data-screen="boost" onclick="showScreen('boost')"><i data-lucide="zap"></i>Client Boost</button>
+<button class="nav-item" data-screen="profile" data-member onclick="showScreen('profile')"><i data-lucide="user-round"></i>My Profile</button>
+
     <div class="sidebar-bottom">
       <a class="nav-item" href="index.html"><i data-lucide="house"></i> Back to Website</a>
       <button class="nav-item" onclick="logout()"><i data-lucide="log-out"></i> Sign Out</button>
@@ -157,23 +161,47 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
     <div id="accountMessage"></div>
 
 
-<section class="screen" id="screen-home"><h1 class="pageTitle">Home</h1><section class="identity"><div class="cover"></div>
- <div class="avatar" id="homeAvatar"></div>
- <h2><span id="homeName"></span><svg role="img" aria-label="Verified account" width="19" height="19" viewBox="0 0 24 24"><title>Verified account</title><path fill="#1674f5" d="M12 0l3 2.2 3.7-.1 1.1 3.6 3 2.2-1 3.8 1.2 3.6-3.1 2.4-1 3.6-3.9-.1-3 2.5-3-2.5-3.9.1-1-3.6L1 15.3l1.2-3.6-1-3.8 3-2.2 1.1-3.6 3.7.1Z"/><path d="m7 12 3.3 3.2 6.6-7" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg></h2><p id="homeEmail"></p>
- <div class="tags"><span id="homeDepartment"></span><span id="homeVerification"></span></div>
- <p class="bio"></p><div class="tools"><button onclick="openEdit()"><i data-lucide="camera"></i>Edit photo and bio</button>
- <button data-member onclick="views()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 3 7 3 8H3c0-1 3-2 3-8M9 20q3 4 6 0"/></svg>Notifications</button></div></section>
+<section class="screen hub" id="screen-home">
+ <div class="hub-head"><div><div id="hubDate" class="kicker"></div><h1 id="welcome"></h1></div><button class="quiet" onclick="showScreen('profile')">View profile ↗</button></div>
+ <div class="counts">
+ <button onclick="views()"><i data-lucide="eye"></i><strong id="viewCount">–</strong><span>Profile views</span><small>Last 30 days</small></button>
+ <button onclick="showScreen('tracking')"><i data-lucide="bookmark-check"></i><strong id="shortCount">–</strong><span>Shortlists</span><small>Current</small></button>
+ <button onclick="showScreen('tracking')"><i data-lucide="mail"></i><strong id="inviteCount">–</strong><span>Invitations</span><small>From the agency</small></button>
+ </div>
+ <div id="hubAlert" role="status"></div>
+ <div class="hub-head"><h2>For you</h2><button class="quiet" onclick="showScreen('discover')">Discover all →</button></div>
+ <div id="matches"><span class="site-spinner" role="status" aria-label="Loading opportunities"></span></div>
+ <div class="hub-columns">
+ <section id="views" class="hub-panel" tabindex="-1"><h2>Recent activity</h2><div id="activity"></div></section>
+ <section class="hub-panel"><h2>Profile checklist</h2><div id="tips"></div></section>
+ </div>
+<aside class="verify"><span aria-hidden="true">✓</span><div><h2>Verify your account</h2><p>Help film studios and casting teams confirm it’s really you. Once your identity is verified, a blue badge will appear beside your name.</p><details><summary>How verification works</summary><p>Account verification is separate from confirming your email. Our team manages verification. Your badge will appear automatically once your identity is confirmed.</p></details></div></aside>
 <a class="boost" href="boost.html">
   <span class="boost-label">Client Boost</span>
   <strong>Reach more film studios</strong>
   <span class="boost-copy">Promote your verified profile across our agency’s marketing channels. Plans start at $500 for 30 days.</span>
   <span class="boost-link">View boost plans <span aria-hidden="true">→</span></span>
 </a>
-<aside class="verify"><span aria-hidden="true">✓</span><div><h2>Verify your account</h2><p>Help film studios and casting teams confirm it’s really you. Once your identity is verified, a blue badge will appear beside your name.</p><details><summary>How verification works</summary><p>Account verification is separate from confirming your email. Our team manages verification. Your badge will appear automatically once your identity is confirmed.</p></details></div></aside>
-<section id="views" tabindex="-1"><div class="feedhead"><h2>Notifications</h2></div><div class="viewer" id="activity">No profile views yet.</div></section></section>
+</section>
+<section class="screen hub" id="screen-discover">
+ <div class="kicker">Casting board</div><h1>Discover opportunities</h1>
+ <div class="searchbar"><input type="search" id="findCall" placeholder="Search role, production or location" aria-label="Search opportunities"><select id="findDept" aria-label="Filter by department"><option value="">All departments</option></select></div>
+ <div id="discoverList" class="call-grid"></div>
+</section>
+<section class="screen hub" id="screen-tracking">
+ <div class="kicker">Casting tracker</div><h1>Applications</h1>
+ <section class="hub-panel"><h2>Invitations &amp; auditions</h2><div id="invites"></div></section>
+ <section class="hub-panel"><h2>Submitted roles</h2><div id="myCalls"></div></section>
+</section>
+<dialog id="callDialog" class="hub"><button class="dismiss" aria-label="Close" onclick="this.parentNode.close()">×</button><div id="callInfo"></div></dialog>
 <section class="screen" id="screen-profile">
-  <form class="panel" id="detailsForm">
-    <h1>My profile</h1>
+<div id="portfolio"><section class="identity"><div class="cover"></div>
+ <div class="avatar" id="homeAvatar"></div>
+ <h2><span id="homeName"></span><svg role="img" aria-label="Verified account" width="19" height="19" viewBox="0 0 24 24"><title>Verified account</title><path fill="#1674f5" d="M12 0l3 2.2 3.7-.1 1.1 3.6 3 2.2-1 3.8 1.2 3.6-3.1 2.4-1 3.6-3.9-.1-3 2.5-3-2.5-3.9.1-1-3.6L1 15.3l1.2-3.6-1-3.8 3-2.2 1.1-3.6 3.7.1Z"/><path d="m7 12 3.3 3.2 6.6-7" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg></h2><p id="homeEmail"></p>
+ <div class="tags"><span id="homeDepartment"></span><span id="homeVerification"></span></div>
+ <p class="bio"></p><div class="tools"><button type="button" id="editDetails"><i data-lucide="pencil"></i>Edit profile</button><button type="button" onclick="openEdit()"><i data-lucide="camera"></i>Photo &amp; bio</button></div></section><section class="hub-panel hub"><h2>Professional details</h2><dl id="portfolioFacts"></dl></section></div>
+<form class="panel" id="detailsForm">
+    <h1>Edit profile</h1>
     <fieldset id="detailsFields" disabled>
       <legend>Personal information</legend>
       <div class="info-grid">
@@ -238,7 +266,7 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
     </fieldset>
     <p id="detailsNote"></p>
     <div class="info-actions">
-      <button id="editDetails" type="button">Edit details</button>
+
       <button id="cancelDetails" type="button" hidden>Cancel</button>
       <button id="saveDetails" type="submit" hidden>Save changes</button>
     </div>
@@ -322,10 +350,13 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
 </div>
 
 <nav class="mobile-nav">
-  <button class="active" data-screen="home" onclick="showScreen('home')"><i data-lucide="layout-dashboard"></i><span>Home</span></button>
-  <button data-screen="profile" data-member onclick="showScreen('profile')"><i data-lucide="user-round"></i><span>Profile</span></button>
-  <button data-screen="application" data-review onclick="showScreen('application')"><i data-lucide="clipboard-list"></i><span>Application</span></button>
-  <button data-screen="boost" onclick="showScreen('boost')"><i data-lucide="zap"></i><span>Client Boost</span></button>
+  <button class="active" data-screen="home" onclick="showScreen('home')"><i data-lucide="house"></i><span>Home</span></button>
+<button data-screen="discover" data-member onclick="showScreen('discover')"><i data-lucide="compass"></i><span>Discover</span></button>
+<button data-screen="tracking" data-member onclick="showScreen('tracking')"><i data-lucide="clipboard-list"></i><span>Applications</span></button>
+<button data-screen="application" data-review onclick="showScreen('application')"><i data-lucide="clipboard-list"></i><span>Application</span></button>
+<button data-screen="boost" onclick="showScreen('boost')"><i data-lucide="zap"></i><span>Boost</span></button>
+<button data-screen="profile" data-member onclick="showScreen('profile')"><i data-lucide="user-round"></i><span>Profile</span></button>
+
 </nav>
 
 <div class="modal" id="editModal">
@@ -338,6 +369,7 @@ h1{font-family:'DM Sans',sans-serif;font-size:clamp(29px,5vw,43px);font-weight:5
   </div>
 </div>
 
+<script src="hub.js"></script>
 <script>
 
 const configured = window.HGC_CONFIG?.supabaseUrl && window.HGC_CONFIG?.supabasePublishableKey;
@@ -398,8 +430,9 @@ function showScreen(screenName){
   }
   if(screenName!=="boost" || application?.status==="rejected"){
     if(stage==="pending") screenName="application";
-    else if(screenName!=="profile") screenName="home";
+    else if(!["profile","discover","tracking"].includes(screenName)) screenName="home";
   }
+  if(screenName!=="profile" && !savingDetails && application && !detailsForm.hidden) fillDetails(application);
   $("account").open=false;
   document.querySelectorAll(".screen").forEach(screen=>{
     screen.classList.remove("active");
@@ -513,7 +546,6 @@ function renderProfile(keepScreen=false){
   profile.location = [row.city,row.country].filter(Boolean).join(", ");
   profile.department = row.department || "";
 
-  $("activity").textContent=row.last_admin_view_at?"A casting administrator viewed your profile on "+new Date(row.last_admin_view_at).toLocaleString()+".":"No profile views yet.";
   const stage=accountStage(row,currentUser);
   document.body.dataset.stage=stage;
   document.body.classList.toggle("rejected",row.status==="rejected");
@@ -530,6 +562,7 @@ function renderProfile(keepScreen=false){
   $("homeDepartment").textContent = department;
 
   fillDetails(row);
+  if(stage!=="pending") hubProfile(row);
 
   $("applicationName").textContent = name;
   $("applicationDepartment").textContent = department;
@@ -638,12 +671,15 @@ const inputs = Array.from(detailsForm.querySelectorAll("[name]"));
 let originalDetails = {};
 let savingDetails = false;
 function editingDetails(editing) {
+  $("portfolio").hidden = editing;
+  detailsForm.hidden = !editing;
   $("detailsFields").disabled = !editing;
   $("editDetails").hidden = editing;
   $("cancelDetails").hidden = $("saveDetails").hidden = !editing;
   $("detailsResult").textContent = "";
 }
 function fillDetails(row) {
+  if(!detailsForm.hidden) window.scrollTo(0,0);
   editingDetails(false);
   $("detailEmail").value = currentUser.email || row.email || "";
   for (const field of inputs) {
@@ -661,6 +697,7 @@ function fillDetails(row) {
 }
 $("editDetails").onclick = () => {
   editingDetails(true);
+  window.scrollTo(0,0);
   inputs.find(field => !field.readOnly)?.focus();
 };
 $("cancelDetails").onclick = () => fillDetails(application);
@@ -686,7 +723,8 @@ detailsForm.onsubmit = async event => {
     if (data.user_id !== currentUser.id) return location.reload();
     application = data;
     renderProfile(accountStage(data) !== "pending");
-    $("detailsResult").textContent = "Changes saved.";
+    refreshHub(true);
+    $("editDetails").focus({preventScroll:true});
   } catch {
     if ($("editDetails").hidden) $("detailsFields").disabled = false;
     $("detailsResult").textContent = "Couldn't save changes. Check your details and try again.";
@@ -722,7 +760,7 @@ function saveProfile(){
   const photo = $("photoInput").files[0];
 
   if(!photo){
-    try{saveBio();closeEdit()}catch{alert("Changes could not be saved on this device.")}
+    try{saveBio();hubProfile(application);closeEdit()}catch{alert("Changes could not be saved on this device.")}
     return;
   }
 
@@ -745,6 +783,7 @@ function saveProfile(){
       localStorage.setItem("hgcApplicantPhoto_"+currentUser.id,profile.photo);
       updateAvatar("homeAvatar");
       updateAvatar("menuAvatar");
+      hubProfile(application);
       closeEdit();
       $("photoInput").value = "";
       alert("Your profile photo has been updated on this device.");
@@ -803,15 +842,15 @@ async function syncStage(){
  application=data;
  if(changed){
  closeEdit();renderProfile();
- }else if(data.last_admin_view_at){
- $("activity").textContent="A casting administrator viewed your profile on "+new Date(data.last_admin_view_at).toLocaleString()+".";
  }
+ refreshHub(changed);
  await loadPhoto(data);
  hideMessage();
  }catch(e){showMessage("We couldn’t refresh your profile. Retrying automatically.")}
  finally{refreshing=false}
 }
 loadApplicant().then(()=>{
+ refreshHub();
  setInterval(syncStage,15000);
  document.addEventListener("visibilitychange",syncStage);
  window.addEventListener("focus",syncStage);
