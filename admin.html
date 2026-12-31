@@ -32,7 +32,7 @@ body.auth-pending > *:not(#adminAuthGate){visibility:hidden!important}
 #adminAuthGate{display:none;position:fixed;inset:0;z-index:99999;background:#090909;align-items:center;justify-content:center;padding:24px;color:#d6ad62;font:12px 'DM Sans',sans-serif;text-align:center}
 body.auth-pending #adminAuthGate{display:flex}
 .auth-gate-inner{max-width:340px;line-height:1.8}
-.auth-gate-inner strong{display:block;font:600 22px 'Playfair Display',serif;margin-bottom:10px}
+.auth-gate-inner strong:not([hidden]){display:block;font:600 22px 'Playfair Display',serif;margin-bottom:10px}
 .auth-gate-inner span{color:#999}
 .admin-logout{border:1px solid rgba(214,173,98,.35);background:#191919;color:var(--gold);padding:10px 13px;border-radius:8px;font-size:9px;font-weight:800;letter-spacing:1px}
 body{
@@ -381,10 +381,11 @@ flex-direction:column;gap:5px;min-width:0;
 .approval input:checked{background:#1471ee}.approval input:checked:before{transform:translateX(20px)}
 .approval input:disabled{opacity:.42;cursor:default}.approval p{font-size:12px}#reviewResult{color:#99caff}
 </style>
+<link rel="stylesheet" href="spinner.css">
 </head>
 
 <body class="auth-pending">
-<div id="adminAuthGate" role="status"><div class="auth-gate-inner"><strong>Verifying administrator access</strong><span>Please wait while we securely check your account.</span></div></div>
+<div id="adminAuthGate" role="status"><div class="auth-gate-inner"><div class="site-spinner" role="img" aria-label="Verifying administrator access"></div><strong hidden></strong><span></span></div></div>
 <header>
   <div class="logo" style="display:flex;align-items:center;gap:7px"><img src="logos/hollywood-sign.webp" alt="The Hollywood Sign" style="width:clamp(64px,10vw,140px);height:auto;border-radius:5px;flex:none"><span>HOLLYWOOD <small>GLOBAL CASTING ADMIN</small></span></div>
   <div class="header-right">
@@ -581,7 +582,7 @@ const adminReady=(async function enforceAdminAccess(){
   const gate=document.getElementById("adminAuthGate");
   const deny=async(message)=>{
     try{await adminAuthClient?.auth.signOut();}catch(_error){}
-    if(gate){gate.querySelector("strong").textContent="Administrator access required";gate.querySelector("span").textContent=message||"Redirecting to administrator sign in...";}
+    if(gate){gate.querySelector(".site-spinner")?.remove();gate.querySelector("strong").hidden=false;gate.querySelector("strong").textContent="Administrator access required";gate.querySelector("span").textContent=message||"Redirecting to administrator sign in...";}
     window.location.replace("admin-signin.html");
   };
   let adminAuthClient;

@@ -20,10 +20,7 @@ html{scroll-behavior:smooth}
 body{background:radial-gradient(ellipse at 12% 0%,rgba(184,148,82,.055),transparent 36%),var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
 button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}svg{flex-shrink:0}
 .loader{position:fixed;inset:0;z-index:1000;background:#fff;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
-.loader.hide{opacity:0;visibility:hidden}.loader-inner{text-align:center}
-.loader-ring{width:56px;height:56px;border-radius:50%;border:2px solid rgba(184,148,82,.15);border-top-color:var(--gold);border-right-color:var(--gold2);animation:spin 1s linear infinite;margin:auto auto 20px}
-.loader p{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:800}
-@keyframes spin{to{transform:rotate(360deg)}}
+.loader.hide{opacity:0;visibility:hidden}
 .ambient{position:fixed;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(2px)}
 .ambient.one{width:240px;height:240px;top:180px;right:-150px;background:rgba(184,148,82,.055)}
 .ambient.two{width:180px;height:180px;bottom:70px;left:-120px;background:rgba(23,35,51,.035)}
@@ -83,7 +80,7 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(29px,5vw,43px);font-weig
 .news-link{display:inline-flex;align-items:center;gap:7px;margin-top:15px;color:#98743e;font-size:9px;letter-spacing:.8px;font-weight:800}
 .news-link svg{width:13px}
 .news-loading{grid-column:1/-1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:30px;color:var(--muted);font-size:11px;background:white}
-.news-loading i{display:block;margin-bottom:12px;color:var(--gold)}
+.news-loading .site-spinner{margin:auto}
 .news-footer{margin-top:17px;padding:17px;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#fff}
 .news-footer p{font-size:10px;color:var(--muted);line-height:1.7}
 .news-footer a{color:#98743e;font-size:9px;white-space:nowrap;letter-spacing:.7px;font-weight:800}
@@ -156,15 +153,13 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(29px,5vw,43px);font-weig
 @media(max-width:430px){.brand{gap:9px}.brand-mark{width:112px;height:43px}.brand-name{font-size:9px}.brand-name span{font-size:7px;letter-spacing:1.8px}.icon-btn{width:35px;height:35px}.top-actions{gap:7px}.layout{width:92%}.panel{padding:16px}.section-heading h2{font-size:20px}.footer{padding-bottom:35px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="spinner.css">
 </head>
 
 <body>
 
 <div class="loader" id="loader">
-  <div class="loader-inner">
-    <div class="loader-ring"></div>
-    <p>HOLLYWOOD GLOBAL CASTING</p>
-  </div>
+  <span class="site-spinner" role="status" aria-label="Loading profile"></span>
 </div>
 
 <div class="ambient one"></div>
@@ -228,7 +223,7 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(29px,5vw,43px);font-weig
 
       <div class="section-heading"><h2>Hollywood & Entertainment</h2><span>THE LATEST</span></div>
       <div class="news-grid" id="newsGrid">
-        <div class="news-loading"><i data-lucide="loader-circle"></i>Loading Hollywood headlines...</div>
+        <div class="news-loading"><span class="site-spinner" role="status" aria-label="Loading headlines"></span></div>
       </div>
       <div class="news-footer">
         <p>Stay connected with film, television, celebrity and entertainment industry stories.</p>

@@ -1,0 +1,14 @@
+.site-spinner {
+  display: block;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  border: 3px solid #dce6f8;
+  border-top-color: #2065cd;
+  border-radius: 50%;
+  animation: site-spin .75s linear infinite;
+}
+@keyframes site-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .site-spinner { animation-duration: 2s; }
+}
